@@ -546,24 +546,57 @@
       });
     }
 
-    // Wire Order CTA
-    const orderBtn = el("btn-order-audit");
-    if (orderBtn) {
-      if (CHECKOUT_URL) {
-        orderBtn.href = CHECKOUT_URL;
-        orderBtn.target = "_blank";
-        orderBtn.rel = "noopener";
-      } else {
-        const subject = encodeURIComponent("Steam Capsule Polish + 10-Point CTR Audit ($19 Early Bird)");
-        const body = encodeURIComponent(
-          "Hi! I'd like to book a 24h Steam Capsule Polish + Store Page CTR Audit ($19 Early Bird).\n\n" +
-          "1. Steam Store URL (or game title): \n" +
-          "2. Link to raw key art / logo (Google Drive/Dropbox/Imgur): \n" +
-          "3. Target launch window: \n"
-        );
-        orderBtn.href = `mailto:${ORDER_EMAIL}?subject=${subject}&body=${body}`;
+    // Wire Zero-Friction Order Intake (Gmail Web + 1-Click Copy + mailto fallback)
+    function buildOrderPayload() {
+      const steam = (el("ord-steam") && el("ord-steam").value.trim()) || state.gameTitle || "(paste Steam URL)";
+      const art = (el("ord-art") && el("ord-art").value.trim()) || "(will share after confirmation)";
+      const contact = (el("ord-contact") && el("ord-contact").value.trim()) || "(reply to this email)";
+      const subject = `Steam Capsule Polish + 10-Point CTR Audit ($19 Early Bird) - ${steam}`;
+      const body =
+        `Hi! I'd like to book the 24h Steam Capsule Polish + 10-Point CTR Audit ($19 Early Bird).\n\n` +
+        `1. Steam URL / Game Title: ${steam}\n` +
+        `2. Raw Art / Logo Link: ${art}\n` +
+        `3. Best Contact (Email/Discord): ${contact}\n\n` +
+        `Please confirm if my raw art works before sending payment details.`;
+      return { subject, body };
+    }
+
+    function syncOrderLinks() {
+      const { subject, body } = buildOrderPayload();
+      const mailBtn = el("btn-order-audit");
+      const gmailBtn = el("btn-order-gmail");
+      if (CHECKOUT_URL && gmailBtn) {
+        gmailBtn.href = CHECKOUT_URL;
+        gmailBtn.textContent = "Book & Pay Instantly ($19 Early Bird)";
+      } else if (gmailBtn) {
+        gmailBtn.href = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(ORDER_EMAIL)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      }
+      if (mailBtn) {
+        mailBtn.href = `mailto:${ORDER_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       }
     }
+
+    ["ord-steam", "ord-art", "ord-contact"].forEach((id) => {
+      const inp = el(id);
+      if (inp) inp.addEventListener("input", syncOrderLinks);
+    });
+
+    const copyOrderBtn = el("btn-copy-order");
+    if (copyOrderBtn) {
+      copyOrderBtn.addEventListener("click", async () => {
+        const { subject, body } = buildOrderPayload();
+        const fullText = `To: ${ORDER_EMAIL}\nSubject: ${subject}\n\n${body}`;
+        const statusEl = el("order-copy-status");
+        try {
+          await navigator.clipboard.writeText(fullText);
+          if (statusEl) statusEl.textContent = `Copied! Paste into any email app and send to ${ORDER_EMAIL}.`;
+        } catch (err) {
+          if (statusEl) statusEl.textContent = `Email directly: ${ORDER_EMAIL}`;
+        }
+      });
+    }
+
+    syncOrderLinks();
 
     // Neighbor thumbnails in realistic Steam feed
     drawNeighborThumb("neighbor-1", "#1d4e89", "#0f2027", "HOLLOW RIFT", "ACTION ROGUELIKE");

@@ -206,8 +206,29 @@
       <div class="offer-box">
         <div class="price-big">$19 <span class="price-strike">$29</span></div>
         <div class="offer-sub">Early-bird rate for the first 5 indie games · 24h delivery</div>
-        <a id="btn-order-audit" class="btn btn-primary" href="mailto:3141752050@qq.com?subject=Steam%20Capsule%20Polish%20%2B%2010-Point%20CTR%20Audit%20(%2419)" style="width:100%;">Book 24h Capsule Polish ($19)</a>
-        <p style="font-size:0.76rem; color:#9bb1c5; margin:10px 0 0;">Direct reply within 4 hours · Pay only after we confirm your raw art works.</p>
+        <div class="order-form" style="text-align:left;">
+          <div class="control-group" style="margin-top:0;">
+            <label for="ord-steam"><span>Steam Page URL or Game Title</span></label>
+            <input id="ord-steam" type="text" placeholder="https://store.steampowered.com/app/...">
+          </div>
+          <div class="control-group">
+            <label for="ord-art"><span>Raw Art / Logo Link (optional now)</span></label>
+            <input id="ord-art" type="text" placeholder="Google Drive / Dropbox / Imgur link">
+          </div>
+          <div class="control-group">
+            <label for="ord-contact"><span>Your Email or Discord</span></label>
+            <input id="ord-contact" type="text" placeholder="you@studio.com or @discord">
+          </div>
+          <div class="btn-row" style="margin-top:12px;">
+            <a id="btn-order-gmail" class="btn btn-primary" href="#" target="_blank" rel="noopener" style="width:100%;">Send Order via Gmail Web ($19)</a>
+          </div>
+          <div class="btn-row">
+            <button type="button" id="btn-copy-order" class="btn-green" style="flex:1;">Copy Order Brief &amp; Email</button>
+            <a id="btn-order-audit" class="btn btn-secondary" href="mailto:3141752050@qq.com">Mail App</a>
+          </div>
+          <p id="order-copy-status" style="font-size:0.77rem; color:#a4d007; margin:8px 0 0; min-height:1.1em;"></p>
+        </div>
+        <p style="font-size:0.76rem; color:#9bb1c5; margin:6px 0 0;">Direct reply within 4 hours (`3141752050@qq.com`) · Pay only after we confirm your raw art works.</p>
       </div>
     </section>
 
