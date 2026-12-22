@@ -3,966 +3,603 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>2027 Steam 免费流量日历与全球独立游戏展全表（32个官方直达入口）</title>
-  <meta name="description" content="面向中文独立游戏开发者的 2026–2027 免费曝光与愿望单流量日历：收录 2027 上半年 11 个 Steam 官方主题节、6 月新品节（报名截止 4/25，含 2 月新品节及第三方试玩节叫停提醒）、TGS Selected Indie 80、台北 IGA、小红书独立游戏众筹、Day of the Devs、INDIE Live Expo 与 GGJ/indiePlay 等 32 个真实官方直达入口。">
+  <title>2027 独立游戏免费流量日历 — 32 个 Steam 与全球免费展官网直达</title>
+  <meta name="description" content="极简一屏速查：2027 独立游戏免费流量日历，收录 Steam 上半年 11 个免费主题节、6 月新品节（4/25 截稿，2 月已取消）、TGS 免费80席、台北 IGA、INDIE Live Expo、GGJ、indiePlay 与小红书众筹，点开即直达官网。">
   <link rel="canonical" href="https://byrnn.github.io/steam-capsule-previewer/steam-festivals-cn.html">
-  <meta property="og:title" content="2027 Steam 免费流量日历与全球独立游戏展全表（32个官方直达入口）">
-  <meta property="og:description" content="2027 年 2 月 Steam 新品节及同期第三方试玩节已被官方叫停！一页查全 32 个中英文免费曝光活动、截止日与官网直达入口。">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://byrnn.github.io/steam-capsule-previewer/steam-festivals-cn.html">
   <link rel="stylesheet" href="styles.css">
   <style>
-    .alert-box {
-      background: linear-gradient(135deg, rgba(239, 68, 68, 0.14), rgba(245, 158, 11, 0.1));
-      border: 1px solid rgba(245, 158, 11, 0.55);
-      border-radius: 10px;
-      padding: 16px 18px;
-      margin: 16px 0 22px;
-    }
-    .alert-box h2 { margin: 0 0 8px; font-size: 1.05rem; color: #fde68a; }
-    .alert-box ul { margin: 0; padding-left: 18px; color: #f3f4f6; font-size: 0.91rem; }
-    .alert-box li { margin-bottom: 6px; }
-    .alert-box li:last-child { margin-bottom: 0; }
-
-    /* Quick 2027 Timeline Strip */
-    .timeline-box {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 16px 18px;
-      margin-bottom: 20px;
-    }
-    .timeline-box h2 { margin: 0 0 12px; font-size: 1.05rem; color: #fff; }
-    .month-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 10px;
-    }
-    .month-cell {
-      background: #131e2b;
-      border: 1px solid rgba(42, 71, 94, 0.85);
-      border-radius: 8px;
-      padding: 10px 12px;
-      font-size: 0.82rem;
-    }
-    .month-cell strong {
-      display: block;
-      color: var(--accent);
-      font-size: 0.9rem;
-      margin-bottom: 6px;
-      border-bottom: 1px solid rgba(42, 71, 94, 0.6);
-      padding-bottom: 4px;
-    }
-    .month-cell ul { margin: 0; padding-left: 15px; color: #d6e4f0; }
-    .month-cell li { margin-bottom: 3px; }
-    .month-cell .strike { color: #f87171; text-decoration: line-through; }
-    .month-cell .hl { color: #bef264; font-weight: 700; }
-
-    .filter-bar {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 16px;
-      margin-bottom: 18px;
-    }
-    .filter-top {
+    .top-bar {
+      padding: 18px 0 12px;
       display: flex;
-      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .top-bar h1 {
+      margin: 0;
+      font-size: clamp(1.35rem, 2.3vw, 1.75rem);
+      color: #fff;
+      letter-spacing: -0.01em;
+    }
+    .alert-pill {
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid rgba(239, 68, 68, 0.55);
+      color: #fecaca;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+    .alert-pill strong { color: #fde047; }
+
+    /* Compact Control Bar */
+    .ctrl-bar {
+      display: flex;
+      gap: 8px;
       flex-wrap: wrap;
       align-items: center;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
     }
-    .search-input {
+    .ctrl-search {
       flex: 1;
-      min-width: 240px;
+      min-width: 210px;
       background: #101822;
       color: #fff;
       border: 1px solid var(--border);
       border-radius: 6px;
-      padding: 9px 12px;
-      font-size: 0.92rem;
+      padding: 7px 11px;
+      font-size: 0.88rem;
     }
-    .search-input:focus { outline: none; border-color: var(--accent); }
-    .chip-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .ctrl-search:focus { outline: none; border-color: var(--accent); }
     .chip {
       background: #131e2b;
       color: #c7d5e0;
       border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 0.82rem;
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
     }
     .chip:hover { border-color: var(--accent); color: #fff; }
     .chip.active { background: var(--accent-strong); color: #06131f; border-color: var(--accent-strong); }
 
-    .stats-strip {
+    /* 3x2 Wide Calendar Grid */
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    @media (max-width: 980px) { .cal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 640px) { .cal-grid { grid-template-columns: 1fr; } }
+
+    .m-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .m-head {
+      background: #152232;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .m-head strong { color: var(--accent); font-size: 0.98rem; }
+    .m-head span { color: var(--text-muted); font-size: 0.76rem; font-weight: 600; }
+
+    .m-list {
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* Clickable Official Link Row */
+    .ev-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 7px;
+      background: #131e2b;
+      border: 1px solid rgba(42, 71, 94, 0.55);
+      color: #e5eef5;
+      text-decoration: none !important;
+      transition: border-color 0.14s, background 0.14s, transform 0.08s;
+    }
+    .ev-row:hover {
+      border-color: var(--accent);
+      background: #1a2c40;
+      transform: translateY(-1px);
+    }
+    .ev-row.hot {
+      border-color: rgba(164, 208, 7, 0.55);
+      background: rgba(164, 208, 7, 0.07);
+    }
+    .ev-row.hot:hover { background: rgba(164, 208, 7, 0.14); border-color: #a4d007; }
+    .ev-row.dead {
+      border-color: rgba(239, 68, 68, 0.45);
+      background: rgba(239, 68, 68, 0.08);
+    }
+    .ev-main { min-width: 0; flex: 1; }
+    .ev-top {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 0.87rem;
+      line-height: 1.35;
+    }
+    .ev-date {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.77rem;
+      color: var(--accent);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .ev-name { font-weight: 700; color: #fff; }
+    .ev-row.dead .ev-name { color: #fca5a5; text-decoration: line-through; }
+    .ev-note {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+      line-height: 1.35;
+    }
+    .ev-tag {
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .t-steam { background: rgba(102, 192, 244, 0.16); color: #7dd3fc; }
+    .t-free { background: rgba(164, 208, 7, 0.18); color: #bef264; }
+    .t-warn { background: rgba(245, 158, 11, 0.22); color: #fde047; }
+    .t-red { background: rgba(239, 68, 68, 0.24); color: #fca5a5; }
+    .t-cn { background: rgba(245, 158, 11, 0.16); color: #fcd34d; }
+    .t-gl { background: rgba(168, 85, 247, 0.18); color: #d8b4fe; }
+    .ev-arrow {
+      color: #6b879e;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding-top: 1px;
+      flex-shrink: 0;
+    }
+    .ev-row:hover .ev-arrow { color: var(--accent); }
+
+    /* Evergreen Hub Section */
+    .sec-title {
+      margin: 22px 0 10px;
+      font-size: 1rem;
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .sec-title span { font-size: 0.78rem; color: var(--text-muted); font-weight: 500; }
+
+    .hub-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    @media (max-width: 900px) { .hub-grid { grid-template-columns: 1fr; } }
+
+    .mini-footer-bar {
+      margin-top: 18px;
+      background: #131e2b;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 14px;
-      font-size: 0.86rem;
+      font-size: 0.82rem;
       color: var(--text-muted);
     }
-
-    .event-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
-      gap: 14px;
-    }
-    @media (max-width: 480px) { .event-grid { grid-template-columns: 1fr; } }
-    .event-card {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      transition: border-color 0.15s;
-    }
-    .event-card:hover { border-color: var(--accent); }
-    .event-card.cancelled {
-      border-color: rgba(239, 68, 68, 0.55);
-      background: linear-gradient(180deg, rgba(239, 68, 68, 0.08), var(--bg-elevated));
-    }
-    .event-card.urgent {
-      border-color: rgba(164, 208, 7, 0.65);
-      box-shadow: 0 0 0 1px rgba(164, 208, 7, 0.18);
-    }
-
-    .event-badges { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
-    .badge { font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 4px; letter-spacing: 0.02em; }
-    .badge-steam { background: rgba(102, 192, 244, 0.16); color: #7dd3fc; border: 1px solid rgba(102, 192, 244, 0.35); }
-    .badge-global { background: rgba(168, 85, 247, 0.16); color: #d8b4fe; border: 1px solid rgba(168, 85, 247, 0.35); }
-    .badge-cn { background: rgba(245, 158, 11, 0.16); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.35); }
-    .badge-db { background: rgba(56, 189, 248, 0.14); color: #bae6fd; border: 1px solid rgba(56, 189, 248, 0.3); }
-    .badge-free { background: rgba(164, 208, 7, 0.16); color: #bef264; border: 1px solid rgba(164, 208, 7, 0.35); }
-    .badge-danger { background: rgba(239, 68, 68, 0.22); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.5); }
-    .badge-hot { background: rgba(34, 197, 94, 0.2); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.45); }
-
-    .event-title { margin: 0; font-size: 1.03rem; color: #fff; line-height: 1.35; }
-    .event-date { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.84rem; color: var(--accent); font-weight: 700; }
-    .event-desc { margin: 0; font-size: 0.87rem; color: #cbd9e6; line-height: 1.55; flex: 1; }
-    .event-meta {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      background: #131e2b;
-      border-radius: 6px;
-      padding: 8px 10px;
-      border: 1px solid rgba(42, 71, 94, 0.6);
-    }
-    .event-meta div { margin-bottom: 3px; }
-    .event-meta div:last-child { margin-bottom: 0; }
-    .event-actions { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 2px; }
-    .event-actions a { font-size: 0.84rem; font-weight: 700; }
-
-    .checklist-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 12px; }
-    .contact-strip {
-      background: #131e2b;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 18px 20px;
-      margin-top: 26px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-    .hidden-card { display: none !important; }
+    .hidden-item { display: none !important; }
   </style>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "2027 Steam 免费流量日历与全球独立游戏展全表",
-    "url": "https://byrnn.github.io/steam-capsule-previewer/steam-festivals-cn.html",
-    "inLanguage": "zh-CN",
-    "dateModified": "2026-12-22",
-    "description": "面向中文独立游戏开发者的 2026–2027 免费曝光与愿望单流量日历，收录 32 个真实核验的 Steam 官方主题节、海外免费独立展、国内展与实时活动库官网入口。"
-  }
-  </script>
 </head>
 <body>
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="steam-festivals-cn.html">
         <span>Steam 免费流量日历</span>
-        <span class="brand-badge">2026–2027 中文版</span>
+        <span class="brand-badge">2027 官网直达</span>
       </a>
       <nav class="nav-links" aria-label="主导航">
-        <a href="steam-festivals-cn.html" class="active">免费活动日历 (32)</a>
-        <a href="./">胶囊图预览/裁切器</a>
+        <a href="steam-festivals-cn.html" class="active">2027 免费日历</a>
+        <a href="./">胶囊图 184×69 检测</a>
         <a href="steam-revenue-calculator.html">愿望单净收入测算</a>
-        <a href="steam-capsule-sizes-2026.html">2026 胶囊图尺寸表</a>
+        <a href="steam-capsule-sizes-2026.html">2026 尺寸表</a>
       </nav>
     </div>
   </header>
 
   <main class="container">
-    <section class="hero">
-      <h1>2026–2027 独立游戏免费流量日历与全球展会全表</h1>
-      <p class="hero-sub">专为中文独立游戏开发者与小团队整理的中英合并“免费曝光”地图：剔除高价商业展位，只收<strong>真能拿到愿望单、免费展位或全球直播流量</strong>的官方入口。全部 32 个网址直通官网，未官宣节点均如实标注<code>【待官宣核验】</code>。</p>
-      <div class="trust-pills">
-        <span class="pill">2026-12-22 联网实测核验</span>
-        <span class="pill">32 个官网直达入口 · 免登录</span>
-        <span class="pill">含 2027 上半年 11 个 Steam 主题节</span>
-        <span class="pill">含 TGS 免费80席 / 台北IGA / 小红书众筹</span>
+    <div class="top-bar">
+      <h1>2027 独立游戏免费流量日历（点开直达官网）</h1>
+      <div class="alert-pill">⚠️ 2月新品节及同期第三方试玩节已被 V 社叫停 · 上半年唯一新品节 <strong>6/14（4/25 截稿）</strong></div>
+    </div>
+
+    <div class="ctrl-bar">
+      <input id="q" class="ctrl-search" type="search" placeholder="输入关键词秒筛（桌宠 / 开店 / 合作 / RTS / 女巫 / 日本 / 国内 / 主播）…">
+      <button type="button" class="chip active" data-f="all">全部</button>
+      <button type="button" class="chip" data-f="steam">Steam 官方</button>
+      <button type="button" class="chip" data-f="global">海外免费展</button>
+      <button type="button" class="chip" data-f="cn">国内/众筹</button>
+      <button type="button" class="chip" data-f="db">总库/发Key</button>
+      <button type="button" id="btn-copy-md" class="btn-secondary" style="padding:6px 11px; font-size:0.8rem;">复制全表 MD</button>
+      <span id="toast" style="font-size:0.78rem; color:#a4d007; font-weight:700;"></span>
+    </div>
+
+    <!-- ===== 2027 上半年逐月日历（3列×2行，每条直接点进官网） ===== -->
+    <section class="cal-grid" aria-label="2027 上半年逐月免费流量日历">
+
+      <!-- 1月 -->
+      <div class="m-card">
+        <div class="m-head"><strong>2027 · 1 月</strong><span>PT 基准 · 立刻可动</span></div>
+        <div class="m-list">
+          <a class="ev-row" data-c="steam" data-k="桌宠 桌面伴侣 挂机 放置 desktop companion" href="https://partner.steamgames.com/doc/marketing/upcoming_events" target="_blank" rel="noopener">
+            <div class="ev-main">
+              <div class="ev-top"><span class="ev-date">1/14–18</span><span class="ev-name">桌面伴侣 / 桌宠节</span><span class="ev-tag t-steam">Steam免费</span></div>
+              <div class="ev-note">桌宠、挂机放置、番茄钟小游戏</div>
+            </div><span class="ev-arrow">↗</span>
+          </a>
+          <a class="ev-row" data-c="global" data-k="台北电玩展 iga indie game award 免费 评选" href="https://tgs.tca.org.tw/" target="_blank" rel="noopener">
+            <div class="ev-main">
+              <div class="ev-top"><span class="ev-date">1/20</span><span class="ev-name">台北电玩展 IGA 颁奖</span><span class="ev-tag t-gl">免赴台评奖</span></div>
+              <div class="ev-note">下届通常 7–8 月免费线上报名</div>
+            </div><span class="ev-arrow">↗</span>
+          </a>
+          <a class="ev-row hot" data-c="steam" data-k="开店 商店经营 模拟 超市 酒馆 shop keeper" href="https://partner.steamgames.com/doc/marketing/upcoming_events" target="_blank" rel="noopener">
+            <div class="ev-main">
+              <div class="ev-top"><span class="ev-date">1/25–2/1</span><span class="ev-name">开店 / 商店经营节</span><span class="ev-tag t-free">高变现</span></div>
+              <div class="ev-note">超市/酒馆/卡牌店/铁匠铺经营模拟</div>
+            </div><span class="ev-arrow">↗</span>
+          </a>
+          <a class="ev-row hot" data-c="cn" data-k="ggj global game jam ciga gmhub 48小时 免费 正在报名" href="https://www.gmhub.com/" target="_blank" rel="noopener">
+            <div class="ev-main">
+              <div class="ev-top"><span class="ev-date">1/25–31</span><span class="ev-name">GGJ 2027 中国区</span><span class="ev-tag t-free">已开报</span></div>
+              <div class="ev-note">12/1 已开放免费报名 · 48h 验证原型</div>
+            </div><span class="ev-arrow">↗</span>
+          </a>
+          <a class="ev-row hot" data-c="cn" data-k="小红书 众筹薯 社区众筹 独立游戏 种子用户" href="https://www.xiaohongshu.com/" target="_blank" rel="noopener">
+            <div class="ev-main">
+              <div class="ev-top"><span class="ev-date">1 月上线</span><span class="ev-name">小红书「众筹薯」</span><span class="ev-tag t-warn">新红利</span></div>
+              <div class="ev-note">社区众筹首期重点独立游戏（App 内搜「众筹薯」）</div>
+            </div><span class="ev-arrow">↗</span>
+          </a>
+        </div>
       </div>
 
-      <div class="alert-box" role="alert">
-        <h2>🚨 2027 上半年三条决定生死的硬变化（务必提前避坑）</h2>
-        <ul>
-          <li><strong>2027 年 2 月 Steam 新品节已官方取消，且同期第三方自办试玩节也被 V 社一并叫停！</strong>（官方原因：Steam Direct 新开发者暴增 + Demo 审核严重积压 + 新品节规模超载）。上半年<strong>唯一</strong>新品节为 <strong>2027-06-14 – 06-21（报名截止 2027-04-25）</strong>。</li>
-          <li><strong>立刻可行动（2026.12–2027.1）</strong>：<strong>GGJ 2027 中国区</strong>已于 12 月 1 日开启免费报名（1/25–1/31 开跑）；<strong>小红书「众筹薯」</strong>将于 2027 年 1 月正式推社区众筹，首期重点覆盖独立游戏。</li>
-          <li><strong>海外免费大展提前量</strong>：<strong>TGS Selected Indie 80</strong>（免费去东京参展 80 席）通常 2–4 月截稿；海外免费展（Day of the Devs / Wholesome Direct / INDIE Live Expo）均需提前 2–4 个月提交可玩 Demo 或实机片段。</li>
-        </ul>
+      <!-- 2月 -->
+      <div class="m-card">
+        <div class="m-head"><strong>2027 · 2 月</strong><span>新品节空窗期</span></div>
+        <div class="m-list">
+          <a class="ev-row" data-c="steam" data-k="羊 牧羊 sheep 农场 休闲 冷门" href="https://partner.steamgames.com/doc/marketing/upcoming_events" target="_blank" rel="noopener">
+            <div class="ev-main">
+              <div class="ev-top"><span class="ev-date">2/4–8</span><span class="ev-name">羊主题节 (Sheep Fest)</span><span class="ev-tag t-steam">冷门蓝海</span></div>
+              <div class="ev-note">羊群/牧羊核心题材，竞品极少</div>
+            </div><span class="ev-arrow">↗</span>
+          </a>
+          <a class="ev-row hot" data-c="steam" data-k="本地合作 同屏 分屏 派对 远程同乐 couch co-op" href="https://partner.steamgames.com/doc/marketing/upcoming_events" target="_blank" rel="noopener">
+            <div class="ev-main">
+              <div class="ev-top"><span class="ev-date">2/8–15</span><span class="ev-name">本地同屏合作节</span><span class="ev-tag t-free">2月主流量</span></div>
+              <div class="ev-note">须在后台勾选同屏/分屏合作特性</div>
+            </div><span class="ev-arrow">↗</span>
+          </a>
+          <a class="ev-row dead" data-c="steam" data-k="新品节 2月 取消 next fest 第三方 试玩节" href="https://partner.steamgames.com/doc/marketing/upcoming_events" target="_blank" rel="noopener">
+            <div class="ev-main">
+              <div class="ev-top"><span class="ev-date">2/22–3/1</span><span class="ev-name">Steam 2月新品节</span><span class="ev-tag t-red">官方已取消</span></div>
+              <div class="ev-note">因审核积压取消，同期第三方试玩节一并叫停</div>
+            </div><span class="ev-arrow">↗</span>
+          </a>
+          <a class="ev-row hot" data-c="global" data-k="tgs 东京电玩展 selected indie 80 日本 免费 80席 sown" href="https://tgs.nikkeibp.co.jp/" target="_blank" rel="noopener">
+            <div class="ev-main">
+              <div class="ev-top"><span class="ev-date">2–4 月报</span><span class="ev-name">TGS Selected Indie 80</span><span class="ev-tag t-free">免费赴日</span></div>
+              <div class="ev-note">赞助商全包 80 个独立展位 + SOWN 评选【27日期待核验】</div>
+            </div><span class="ev-arrow">↗</span>
+          </a>
+          <a class="ev-row" data-c="cn" data-k="chinajoy game connection 独游大赛 上海 线上盛典" href="https://www.game-connection.com/" target="_blank" rel="noopener">
+            <div class="ev-main">
+              <div class="ev-top"><span class="ev-date">2–6 月报</span><span class="ev-name">CJ × Game Connection 大赛</span><span class="ev-tag t-cn">报大赛/线上</span></div>
+              <div class="ev-note">优先投免费大赛与 Steam 线上盛典，别买高价展位</div>
+            </div><span class="ev-arrow">↗</span>
+          </a>
+        </div>
       </div>
 
-      <div class="timeline-box" aria-label="2027 上半年免费流量速览日历">
-        <h2>📅 2027 上半年按月免费流量速览（美西时间 PT 基准）</h2>
-        <div class="month-grid">
-          <div class="month-cell">
-            <strong>2027 年 1 月</strong>
-            <ul>
-              <li>1/14–18 桌宠/桌面伴侣节</li>
-              <li>1/20 台北电玩展 IGA 颁奖</li>
-              <li>1/25–2/1 开店经营节</li>
-              <li class="hl">1/25–31 GGJ 2027 (现已开报)</li>
-              <li class="hl">小红书社区众筹(独游首期)</li>
-            </ul>
-          </div>
-          <div class="month-cell">
-            <strong>2027 年 2 月</strong>
-            <ul>
-              <li>2/4–8 羊主题节</li>
-              <li>2/8–15 本地同屏合作节</li>
-              <li class="strike">2/22–3/1 新品节（已取消）</li>
-              <li class="hl">TGS 免费80席 2–4月征集</li>
-              <li>CJ 独游大赛通常 2月启动</li>
-            </ul>
-          </div>
-          <div class="month-cell">
-            <strong>2027 年 3 月</strong>
-            <ul>
-              <li>3/8–15 音游/节奏节</li>
-              <li>3/18–25 Steam 春季特卖</li>
-              <li>3/27–28 东京独立游戏峰会</li>
-              <li>3/29–4/5 恐龙大战机器人节</li>
-              <li>Wholesome Direct 初春征集</li>
-            </ul>
-          </div>
-          <div class="month-cell">
-            <strong>2027 年 4 月</strong>
-            <ul>
-              <li>4/12–19 竞速/赛车节</li>
-              <li>4/22–26 女巫/魔法节</li>
-              <li class="hl">4/25 6月新品节报名截止!</li>
-              <li>4/26–5/3 格斗游戏节</li>
-              <li>WePlay Expo Japan (4月)</li>
-            </ul>
-          </div>
-          <div class="month-cell">
-            <strong>2027 年 5 月</strong>
-            <ul>
-              <li>5/10–17 即时战略 RTS 节</li>
-              <li class="hl">indiePlay 大赛免费开报(5–7月)</li>
-              <li>5/31–6/3 登山/攀岩节</li>
-              <li>INDIE Live Expo 春季场窗口</li>
-            </ul>
-          </div>
-          <div class="month-cell">
-            <strong>2027 年 6 月</strong>
-            <ul>
-              <li class="hl">6/14–21 Steam 新品节(唯一!)</li>
-              <li>6/24–7/8 Steam 夏季特卖</li>
-              <li>核聚变深圳场(通常6月)</li>
-              <li>Day of the Devs SGF 联动</li>
-            </ul>
-          </div>
+      <!-- 3月 -->
+      <div class="m-card">
+        <div class="m-head"><strong>2027 · 3 月</strong><span>春促 + 日系展</span></div>
+        <div class="m-list">
+          <a class="ev-row" data-c="steam" data-k="音游 节奏 音乐 rhythm" href="https://partner.steamgames.com/doc/marketing/upcoming_events" target="_blank" rel="noopener">
+            <div class="ev-main">
+              <div class="ev-top"><span class="ev-date">3/8–15</span><span class="ev-name">音游 / 节奏节</span><span class="ev-tag t-steam">Steam免费</span></div>
+              <div class="ev-note">节奏判定须为核心玩法（非单纯 BGM）</div>
+            </div><span class="ev-arrow">↗</span>
+          </a>
+          <a class="ev-row" data-c="steam" data-k="春促 春季特卖 spring sale 折扣" href="https://partner.steamgames.com/doc/marketing/upcoming_events" target="_blank" rel="noopener">
+            <div class="ev-main">
+              <div class="ev-top"><span class="ev-date">3/18–25</span><span class="ev-name">Steam 春季特卖</span><span class="ev-tag t-steam">季节大促</span></div>
+              <div class="ev-note">限已发售游戏，折扣 ≥20% 触发愿望单邮件</div>
+            </div><span class="ev-arrow">↗</span>
+          </a>
+          <a class="ev-row" data-c="global" data-k="东京独立游戏峰会 tokyo indie games summit 日本" href="https://indiegamessummit.tokyo/" target="_blank" rel="noopener">
+            <div class="ev-main">
+              <div class="ev-top"><span class="ev-date">3/27–28</span><span class="ev-name">东京独立游戏峰会</span><span class="ev-tag t-gl">日本市场</span></div>
+              <div class="ev-note">日本独立游戏专场（通常前一年秋季开报）</div>
+            </div><span class="ev-arrow">↗</span>
+          </a>
+          <a class="ev-row" data-c="steam" data-k="恐龙 机器人 机甲 dinos robots 科幻" href="https://partner.steamgames.com/doc/marketing/upcoming_events" target="_blank" rel="noopener">
+            <div class="ev-main">
+              <div class="ev-top"><span class="ev-date">3/29–4/5</span><span class="ev-name">恐龙大战机器人节</span><span class="ev-tag t-steam">双题材</span></div>
+              <div class="ev-note">恐龙/机甲/机器人全品类可蹭，紧接春促流量干净</div>
+            </div><span class="ev-arrow">↗</span>
+          </a>
+          <a class="ev-row hot" data-c="global" data-k="wholesome direct 治愈 种田 可爱 cozy 免费" href="https://wholesomegames.com/" target="_blank" rel="noopener">
+            <div class="ev-main">
+              <div class="ev-top"><span class="ev-date">初春征集</span><span class="ev-name">Wholesome Direct</span><span class="ev-tag t-free">免费核弹</span></div>
+              <div class="ev-note">治愈/种田/开店/非暴力游戏必投【27截止待核验】</div>
+            </div><span class="ev-arrow">↗</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 4月 -->
+      <div class="m-card">
+        <div class="m-head"><strong>2027 · 4 月</strong><span>新品节死线月</span></div>
+        <div class="m-list">
+          <a class="ev-row" data-c="steam" data-k="竞速 赛车 漂移 racing" href="https://partner.steamgames.com/doc/marketing/upcoming_events" target="_blank" rel="noopener">
+            <div class="ev-main">
+              <div class="ev-top"><span class="ev-date">4/12–19</span><span class="ev-name">竞速 / 赛车节</span><span class="ev-tag t-steam">Steam免费</span></div>
+              <div class="ev-note">街机漂移、俯视角赛车、物理载具竞速</div>
+            </div><span class="ev-arrow">↗</span>
+          </a>
+          <a class="ev-row" data-c="steam" data-k="女巫 魔法 魔药 炼金 witch 治愈" href="https://partner.steamgames.com/doc/marketing/upcoming_events" target="_blank" rel="noopener">
+            <div class="ev-main">
+              <div class="ev-top"><span class="ev-date">4/22–26</span><span class="ev-name">女巫 / 魔法节</span><span class="ev-tag t-steam">手绘/二游友好</span></div>
+              <div class="ev-note">女巫、魔药酿造、扫帚奇幻，适合联动治愈展</div>
+            </div><span class="ev-arrow">↗</span>
+          </a>
+          <a class="ev-row hot" data-c="steam" data-k="新品节 6月 报名截止 4月25 next fest demo" href="https://partner.steamgames.com/doc/marketing/upcoming_events" target="_blank" rel="noopener">
+            <div class="ev-main">
+              <div class="ev-top"><span class="ev-date">4/25 截止</span><span class="ev-name">6 月新品节报名死线</span><span class="ev-tag t-warn">必盯截止</span></div>
+              <div class="ev-note">审核排队变慢，Demo 构建务必 4 月初提前送审</div>
+            </div><span class="ev-arrow">↗</span>
+          </a>
+          <a class="ev-row" data-c="steam" data-k="格斗 对战 乱斗 fighting" href="https://partner.steamgames.com/doc/marketing/upcoming_events" target="_blank" rel="noopener">
+            <div class="ev-main">
+              <div class="ev-top"><span class="ev-date">4/26–5/3</span><span class="ev-name">格斗游戏节</span><span class="ev-tag t-steam">Steam免费</span></div>
+              <div class="ev-note">2D/3D 格斗、平台大乱斗、物理决斗</div>
+            </div><span class="ev-arrow">↗</span>
+          </a>
+          <a class="ev-row" data-c="cn" data-k="weplay japan ciga 日本 独立展" href="https://www.ciga.me/" target="_blank" rel="noopener">
+            <div class="ev-main">
+              <div class="ev-top"><span class="ev-date">4 月举办</span><span class="ev-name">WePlay Expo Japan</span><span class="ev-tag t-cn">CiGA出海</span></div>
+              <div class="ev-note">官宣 2027-04 日本举办【具体报名通道待核验】</div>
+            </div><span class="ev-arrow">↗</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 5月 -->
+      <div class="m-card">
+        <div class="m-head"><strong>2027 · 5 月</strong><span>新品节前哨战</span></div>
+        <div class="m-list">
+          <a class="ev-row hot" data-c="steam" data-k="即时战略 rts 策略 兵团 塔防" href="https://partner.steamgames.com/doc/marketing/upcoming_events" target="_blank" rel="noopener">
+            <div class="ev-main">
+              <div class="ev-top"><span class="ev-date">5/10–17</span><span class="ev-name">即时战略 RTS 节</span><span class="ev-tag t-free">高付费垂类</span></div>
+              <div class="ev-note">经典 RTS / 微操兵团 / 即时基地防守，刚好给新品节预热</div>
+            </div><span class="ev-arrow">↗</span>
+          </a>
+          <a class="ev-row hot" data-c="cn" data-k="indieplay weplay ciga 中国独立游戏大赛 免费展位" href="https://www.ciga.me/" target="_blank" rel="noopener">
+            <div class="ev-main">
+              <div class="ev-top"><span class="ev-date">5–7 月报</span><span class="ev-name">indiePlay 中国独游大赛</span><span class="ev-tag t-free">入围送展位</span></div>
+              <div class="ev-note">免费报名（无版号限制），入围直赠 11 月 WePlay 免费展位</div>
+            </div><span class="ev-arrow">↗</span>
+          </a>
+          <a class="ev-row" data-c="steam" data-k="登山 攀岩 mountaineering 掘地求升 主播" href="https://partner.steamgames.com/doc/marketing/upcoming_events" target="_blank" rel="noopener">
+            <div class="ev-main">
+              <div class="ev-top"><span class="ev-date">5/31–6/3</span><span class="ev-name">登山 / 攀岩节</span><span class="ev-tag t-steam">主播爆款</span></div>
+              <div class="ev-note">物理攀爬/受苦攀登/雪山求生，竞争极小</div>
+            </div><span class="ev-arrow">↗</span>
+          </a>
+          <a class="ev-row hot" data-c="global" data-k="indie live expo 亚洲 中英日韩 b站 免费" href="https://indie.live-expo.games/" target="_blank" rel="noopener">
+            <div class="ev-main">
+              <div class="ev-top"><span class="ev-date">春季场</span><span class="ev-name">INDIE Live Expo</span><span class="ev-tag t-free">B站同步播</span></div>
+              <div class="ev-note">INDIE Waves 免费提报（30s片+15s实机）【27截稿待核验】</div>
+            </div><span class="ev-arrow">↗</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 6月 -->
+      <div class="m-card">
+        <div class="m-head"><strong>2027 · 6 月</strong><span>上半年最大流量口</span></div>
+        <div class="m-list">
+          <a class="ev-row hot" data-c="steam" data-k="steam next fest 新品节 6月 唯一 demo 愿望单" href="https://partner.steamgames.com/doc/marketing/upcoming_events" target="_blank" rel="noopener">
+            <div class="ev-main">
+              <div class="ev-top"><span class="ev-date">6/14–21</span><span class="ev-name">Steam 6月新品节</span><span class="ev-tag t-free">上半年唯一!</span></div>
+              <div class="ev-note">一生仅限 1 次，建议先垫 2,000+ 愿望单再冲榜</div>
+            </div><span class="ev-arrow">↗</span>
+          </a>
+          <a class="ev-row" data-c="steam" data-k="夏促 夏季特卖 summer sale 折扣" href="https://partner.steamgames.com/doc/marketing/upcoming_events" target="_blank" rel="noopener">
+            <div class="ev-main">
+              <div class="ev-top"><span class="ev-date">6/24–7/8</span><span class="ev-name">Steam 夏季特卖</span><span class="ev-tag t-steam">全年最大促</span></div>
+              <div class="ev-note">新游别在夏促期间硬撞发售（首页被大作霸屏）</div>
+            </div><span class="ev-arrow">↗</span>
+          </a>
+          <a class="ev-row" data-c="cn" data-k="核聚变 g-fusion 机核 gcores taptap 深圳 北京 免费试玩" href="https://www.gcores.com/" target="_blank" rel="noopener">
+            <div class="ev-main">
+              <div class="ev-top"><span class="ev-date">6月/10月</span><span class="ev-name">机核「核聚变」独立区</span><span class="ev-tag t-cn">免费试玩位</span></div>
+              <div class="ev-note">通常 6 月深圳 / 10 月北京，提前数月提 Demo 筛选</div>
+            </div><span class="ev-arrow">↗</span>
+          </a>
+          <a class="ev-row hot" data-c="global" data-k="day of the devs sgf tga 非营利 免费 海外顶级" href="https://www.dayofthedevs.com/" target="_blank" rel="noopener">
+            <div class="ev-main">
+              <div class="ev-top"><span class="ev-date">SGF 联动</span><span class="ev-name">Day of the Devs</span><span class="ev-tag t-free">0费顶级展</span></div>
+              <div class="ev-note">非营利 0 费用，需可玩 Demo，提前 2–4 月投【待核验】</div>
+            </div><span class="ev-arrow">↗</span>
+          </a>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ===== 区块二：全年常驻免费展 + 全球实时活动总库 & 主播发 Key 入口 ===== -->
+    <div class="sec-title">
+      <div>⚡ 全年常驻免费入口 &amp; 全球活动总库（点开直达官网）</div>
+      <span>每月 1 号刷一遍总库，补漏所有第三方 Steam 虚拟节</span>
+    </div>
+
+    <section class="hub-grid" aria-label="常驻免费入口与全球追踪库">
+      <div class="m-card">
+        <div class="m-head"><strong>海外免费展 &amp; 国内社区</strong><span>零广告费通道</span></div>
+        <div class="m-list">
+          <a class="ev-row" data-c="global" data-k="six one indie showcase demo days 全品类 免费 无付费墙" href="https://www.sixoneindie.com/" target="_blank" rel="noopener">
+            <div class="ev-main">
+              <div class="ev-top"><span class="ev-name">Six One Indie &amp; Demo Days</span><span class="ev-tag t-free">零付费墙</span></div>
+              <div class="ev-note">全年多档，全品类开放，对无发行新人极友好</div>
+            </div><span class="ev-arrow">↗</span>
+          </a>
+          <a class="ev-row" data-c="cn" data-k="cgj ciga game jam 7月 夏季 极限开发" href="https://www.ciga.me/" target="_blank" rel="noopener">
+            <div class="ev-main">
+              <div class="ev-top"><span class="ev-name">CiGA Game Jam (7月)</span><span class="ev-tag t-cn">48h 华语最大</span></div>
+              <div class="ev-note">优秀作品直通 indiePlay 与 WePlay 现场展示</div>
+            </div><span class="ev-arrow">↗</span>
+          </a>
+          <a class="ev-row" data-c="cn" data-k="indienova 独立游戏 社区 资讯 招募" href="https://indienova.com/" target="_blank" rel="noopener">
+            <div class="ev-main">
+              <div class="ev-top"><span class="ev-name">indienova 活动专栏</span><span class="ev-tag t-cn">国内聚合</span></div>
+              <div class="ev-note">持续同步国内外 Game Jam 与免费征集令</div>
+            </div><span class="ev-arrow">↗</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="m-card">
+        <div class="m-head"><strong>全球 Steam 第三方活动库</strong><span>必藏实时表</span></div>
+        <div class="m-list">
+          <a class="ev-row hot" data-c="db" data-k="how to market a game htmga festival 第三方 steam 虚拟节 总库" href="https://howtomarketagame.com/festivals/" target="_blank" rel="noopener">
+            <div class="ev-main">
+              <div class="ev-top"><span class="ev-name">HTMAG 全球活动数据库</span><span class="ev-tag t-free">行业第一表</span></div>
+              <div class="ev-note">上百个第三方 Steam 专题节，标注免费/付费与截稿日</div>
+            </div><span class="ev-arrow">↗</span>
+          </a>
+          <a class="ev-row" data-c="db" data-k="game conference guide gameconfguide 日历 google" href="https://gameconfguide.com/" target="_blank" rel="noopener">
+            <div class="ev-main">
+              <div class="ev-top"><span class="ev-name">Game Conference Guide</span><span class="ev-tag t-steam">同步日历</span></div>
+              <div class="ev-note">支持一键订阅进 Google / Apple 手机日历</div>
+            </div><span class="ev-arrow">↗</span>
+          </a>
+          <a class="ev-row" data-c="db" data-k="the indie houses festival calendar 发行商 联盟" href="https://theindiehouses.org/festivals" target="_blank" rel="noopener">
+            <div class="ev-main">
+              <div class="ev-top"><span class="ev-name">The Indie Houses 日历</span><span class="ev-tag t-gl">海外联盟</span></div>
+              <div class="ev-note">多家海外独立发行商共维护的欧美活动与截稿库</div>
+            </div><span class="ev-arrow">↗</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="m-card">
+        <div class="m-head"><strong>后台嗅探 &amp; 海外主播发 Key</strong><span>冷启动加速器</span></div>
+        <div class="m-list">
+          <a class="ev-row" data-c="db" data-k="nextwishlist steamdb 特卖 后台 追踪" href="https://nextwishlist.com/" target="_blank" rel="noopener">
+            <div class="ev-main">
+              <div class="ev-top"><span class="ev-name">NextWishlist 节点追踪</span><span class="ev-tag t-steam">时间线</span></div>
+              <div class="ev-note">按截稿倒计时盯防漏报小众 Steam 专题页</div>
+            </div><span class="ev-arrow">↗</span>
+          </a>
+          <a class="ev-row" data-c="db" data-k="steamdb sales history 特卖 后台" href="https://steamdb.info/sales/history/" target="_blank" rel="noopener">
+            <div class="ev-main">
+              <div class="ev-top"><span class="ev-name">SteamDB 特卖追踪</span><span class="ev-tag t-steam">后台嗅探</span></div>
+              <div class="ev-note">直接看 Steam 后台已建档的未来特卖与活动</div>
+            </div><span class="ev-arrow">↗</span>
+          </a>
+          <a class="ev-row hot" data-c="db" data-k="keymailer lurkit 主播 发key 防骗 免费" href="https://www.keymailer.co/" target="_blank" rel="noopener">
+            <div class="ev-main">
+              <div class="ev-top"><span class="ev-name">Keymailer / Lurkit 发 Key</span><span class="ev-tag t-free">核验真主播</span></div>
+              <div class="ev-note">验证粉丝防 G2A 骗 Key · <span style="text-decoration:underline;" onclick="event.preventDefault();window.open('https://www.lurkit.com/','_blank');">点此去 Lurkit</span></div>
+            </div><span class="ev-arrow">↗</span>
+          </a>
         </div>
       </div>
     </section>
 
-    <section aria-label="筛选与检索">
-      <div class="filter-bar">
-        <div class="filter-top">
-          <input id="event-search" class="search-input" type="search" placeholder="搜索活动名、品类或关键词（如：新品节、合作、RTS、女巫、日本、东京、众筹、国内、免费）…">
-          <button type="button" id="btn-copy-md" class="btn-secondary">一键复制 Markdown 表格</button>
-        </div>
-        <div class="chip-row" role="tablist" aria-label="活动分类筛选">
-          <button type="button" class="chip active" data-filter="all">全部 (32)</button>
-          <button type="button" class="chip" data-filter="hot">🔥 近期可行动 / 2027 Q1</button>
-          <button type="button" class="chip" data-filter="steam-themed">Steam 主题节 (11)</button>
-          <button type="button" class="chip" data-filter="steam-major">新品节 &amp; 大促 (4)</button>
-          <button type="button" class="chip" data-filter="global">海外/亚太免费展 (6)</button>
-          <button type="button" class="chip" data-filter="cn">国内展/大赛/众筹 (6)</button>
-          <button type="button" class="chip" data-filter="tracker">全球实时追踪库 (5)</button>
-        </div>
-      </div>
-
-      <div class="stats-strip">
-        <span id="visible-count">当前显示 32 / 32 条真实官方入口</span>
-        <span id="copy-toast" style="color:#a4d007; font-weight:700;"></span>
-      </div>
-
-      <div id="event-grid" class="event-grid">
-
-        <!-- ===== Steam 新品节 & 季节大促 (4) ===== -->
-        <article class="event-card cancelled" data-cat="steam-major hot" data-keywords="steam next fest 新品节 2月 取消 第三方 试玩节 2027 官方">
-          <div class="event-badges">
-            <span class="badge badge-danger">官方已取消</span>
-            <span class="badge badge-steam">Steam 新品节</span>
-          </div>
-          <h3 class="event-title">Steam 新品节（2027 年 2 月场）— 官方取消</h3>
-          <div class="event-date">原 2027-02-22 – 03-01 · 同期第三方试玩节一并叫停</div>
-          <p class="event-desc">Valve 官方公告确认：因新游/Demo 审核严重积压、新品节参展量过载及 Steam Direct 队列拥堵，取消 2 月新品节并叫停同期第三方自办试玩节。请立即把节点改排到 1–5 月垂直主题节或 6 月新品节。</p>
-          <div class="event-meta">
-            <div><strong>影响：</strong>所有原本瞄准 2 月的新游全部积压到 6 月，6 月竞争烈度将显著上升</div>
-          </div>
-          <div class="event-actions">
-            <a href="https://partner.steamgames.com/doc/marketing/upcoming_events" target="_blank" rel="noopener">Steamworks 官方公告与日程 →</a>
-          </div>
-        </article>
-
-        <article class="event-card urgent" data-cat="steam-major" data-keywords="steam next fest 新品节 6月 4月25 截止 2027 demo 愿望单 免费">
-          <div class="event-badges">
-            <span class="badge badge-steam">Steam 新品节</span>
-            <span class="badge badge-free">100% 免费</span>
-            <span class="badge badge-hot">截止 2027-04-25</span>
-          </div>
-          <h3 class="event-title">Steam 新品节（2027 年 6 月场 / Next Fest）</h3>
-          <div class="event-date">活动 2027-06-14 – 06-21 · 报名截止 2027-04-25</div>
-          <p class="event-desc">2027 上半年唯一一场官方新品节，是独立游戏全球免费愿望单天花板。每款游戏一生仅限参加一次，强烈建议在参展前先靠垂类主题节与小主播把基础愿望单垫到 2,000+ 再冲榜。</p>
-          <div class="event-meta">
-            <div><strong>硬门槛：</strong>已公开 Coming Soon 页 + 可免费游玩 Demo + 尚未正式发售</div>
-            <div><strong>提醒：</strong>因审核排队变长，Demo 构建务必在 4 月初提前送审</div>
-          </div>
-          <div class="event-actions">
-            <a href="https://partner.steamgames.com/doc/marketing/upcoming_events" target="_blank" rel="noopener">Steamworks 官方报名页 →</a>
-          </div>
-        </article>
-
-        <article class="event-card" data-cat="steam-major hot" data-keywords="steam spring sale 春促 春季特卖 2027 折扣 大促">
-          <div class="event-badges">
-            <span class="badge badge-steam">Steam 季节大促</span>
-            <span class="badge badge-free">后台免费提报</span>
-          </div>
-          <h3 class="event-title">Steam 2027 春季特卖 (Spring Sale)</h3>
-          <div class="event-date">2027-03-18 – 2027-03-25</div>
-          <p class="event-desc">全年四大季节特卖之一，已发售游戏设置 ≥20% 折扣可触发全量愿望单邮件推送。未发售游戏无法通过打折进入主会场。</p>
-          <div class="event-meta">
-            <div><strong>门槛：</strong>已发售（含抢先体验）且满足 30 天折扣冷却期</div>
-          </div>
-          <div class="event-actions">
-            <a href="https://partner.steamgames.com/doc/marketing/upcoming_events" target="_blank" rel="noopener">Steamworks 折扣与日程 →</a>
-          </div>
-        </article>
-
-        <article class="event-card" data-cat="steam-major" data-keywords="steam summer sale 夏促 夏季特卖 秋促 冬促 2027 大促">
-          <div class="event-badges">
-            <span class="badge badge-steam">Steam 季节大促</span>
-            <span class="badge badge-free">后台免费提报</span>
-          </div>
-          <h3 class="event-title">Steam 2027 夏季特卖 (Summer Sale)</h3>
-          <div class="event-date">2027-06-24 – 2027-07-08（秋/冬促日期【待官宣核验】）</div>
-          <p class="event-desc">全年自然流量最大的大促之一，紧接 6 月新品节结束 3 天后开跑。注：不建议新游直接在夏促期间硬撞发售（首页被大作打折霸屏），建议错峰或节后发售。</p>
-          <div class="event-meta">
-            <div><strong>入口：</strong>Steamworks 后台「折扣管理」免费提报</div>
-          </div>
-          <div class="event-actions">
-            <a href="https://partner.steamgames.com/doc/marketing/upcoming_events" target="_blank" rel="noopener">Steamworks 官方日程 →</a>
-          </div>
-        </article>
-
-        <!-- ===== 2027 上半年 11 个 Steam 官方主题节 ===== -->
-        <article class="event-card urgent" data-cat="steam-themed hot" data-keywords="desktop companion 桌面 伴侣 桌宠 挂机 放置 2027 1月 steam">
-          <div class="event-badges">
-            <span class="badge badge-steam">Steam 主题节 #1</span>
-            <span class="badge badge-free">100% 免费</span>
-            <span class="badge badge-hot">2027 首场</span>
-          </div>
-          <h3 class="event-title">桌面伴侣 / 桌宠节 (Desktop Companion Fest)</h3>
-          <div class="event-date">2027-01-14 – 2027-01-18</div>
-          <p class="event-desc">面向桌面挂机、桌宠、置顶放置、番茄钟陪伴等轻量化小游戏。开发周期短、极适合 1–2 人小团队快速验证商业闭环。</p>
-          <div class="event-meta">
-            <div><strong>资格：</strong>商店页核心标签匹配 + 后台开放提报（未发售挂免费 Demo 亦可蹭专题流）</div>
-          </div>
-          <div class="event-actions">
-            <a href="https://partner.steamgames.com/doc/marketing/upcoming_events" target="_blank" rel="noopener">Steamworks 官方入口 →</a>
-          </div>
-        </article>
-
-        <article class="event-card urgent" data-cat="steam-themed hot" data-keywords="shop keeper 开店 商店 经营 模拟 经商 超市 2027 1月 steam">
-          <div class="event-badges">
-            <span class="badge badge-steam">Steam 主题节 #2</span>
-            <span class="badge badge-free">100% 免费</span>
-            <span class="badge badge-hot">2027 Q1</span>
-          </div>
-          <h3 class="event-title">开店 / 商店经营节 (Shop Keeper Fest)</h3>
-          <div class="event-date">2027-01-25 – 2027-02-01</div>
-          <p class="event-desc">覆盖超市、酒馆、铁匠铺、卡牌店、杂货店等商业经营模拟游戏。Steam 上主播最爱播、玩家付费意愿最稳的黄金品类之一。</p>
-          <div class="event-meta">
-            <div><strong>提示：</strong>同步搭配开店/模拟经营类海外小主播发 Demo Key，起量极快</div>
-          </div>
-          <div class="event-actions">
-            <a href="https://partner.steamgames.com/doc/marketing/upcoming_events" target="_blank" rel="noopener">Steamworks 官方入口 →</a>
-          </div>
-        </article>
-
-        <article class="event-card" data-cat="steam-themed hot" data-keywords="sheep 羊 牧羊 动物 休闲 农场 2027 2月 steam">
-          <div class="event-badges">
-            <span class="badge badge-steam">Steam 主题节 #3</span>
-            <span class="badge badge-free">100% 免费</span>
-          </div>
-          <h3 class="event-title">羊主题节 (Sheep Fest)</h3>
-          <div class="event-date">2027-02-04 – 2027-02-08</div>
-          <p class="event-desc">冷门高曝光奇兵节！核心主角或玩法围绕羊群、牧羊、农场/解谜的独立游戏竞争者极少，小体量作品极易拿前排坑位。</p>
-          <div class="event-meta">
-            <div><strong>门槛：</strong>游戏核心设定必须明确围绕羊/牧羊展开</div>
-          </div>
-          <div class="event-actions">
-            <a href="https://partner.steamgames.com/doc/marketing/upcoming_events" target="_blank" rel="noopener">Steamworks 官方入口 →</a>
-          </div>
-        </article>
-
-        <article class="event-card urgent" data-cat="steam-themed hot" data-keywords="couch co-op 本地 同屏 合作 派对 双人 多人 2027 2月 steam">
-          <div class="event-badges">
-            <span class="badge badge-steam">Steam 主题节 #4</span>
-            <span class="badge badge-free">100% 免费</span>
-            <span class="badge badge-hot">承接2月空窗</span>
-          </div>
-          <h3 class="event-title">本地同屏合作节 (Couch Co-Op Fest)</h3>
-          <div class="event-date">2027-02-08 – 2027-02-15</div>
-          <p class="event-desc">因 2 月新品节取消，本节成为 2 月流量价值最高的官方活动之一。适合本地分屏/同屏合作、派对闯关及支持 Steam 远程同乐的作品。</p>
-          <div class="event-meta">
-            <div><strong>必备设置：</strong>Steamworks 商店页必须勾选「同屏/分屏合作」特性标签</div>
-          </div>
-          <div class="event-actions">
-            <a href="https://partner.steamgames.com/doc/marketing/upcoming_events" target="_blank" rel="noopener">Steamworks 官方入口 →</a>
-          </div>
-        </article>
-
-        <article class="event-card" data-cat="steam-themed hot" data-keywords="rhythm 音游 节奏 音乐 节拍 2027 3月 steam">
-          <div class="event-badges">
-            <span class="badge badge-steam">Steam 主题节 #5</span>
-            <span class="badge badge-free">100% 免费</span>
-          </div>
-          <h3 class="event-title">音游 / 节奏节 (Rhythm Fest)</h3>
-          <div class="event-date">2027-03-08 – 2027-03-15</div>
-          <p class="event-desc">覆盖下落式音游、节奏地牢、节拍肉鸽与音乐动作类游戏，视频平台二创与自来水传播效率极高。</p>
-          <div class="event-meta">
-            <div><strong>门槛：</strong>节奏判定须为核心玩法机制（不能仅是背景音乐）</div>
-          </div>
-          <div class="event-actions">
-            <a href="https://partner.steamgames.com/doc/marketing/upcoming_events" target="_blank" rel="noopener">Steamworks 官方入口 →</a>
-          </div>
-        </article>
-
-        <article class="event-card" data-cat="steam-themed hot" data-keywords="dinos robots 恐龙 机器人 机甲 科幻 动作 2027 3月 4月 steam">
-          <div class="event-badges">
-            <span class="badge badge-steam">Steam 主题节 #6</span>
-            <span class="badge badge-free">100% 免费</span>
-          </div>
-          <h3 class="event-title">恐龙大战机器人节 (Dinos vs. Robots Fest)</h3>
-          <div class="event-date">2027-03-29 – 2027-04-05</div>
-          <p class="event-desc">双题材合并节：恐龙、机甲、机器人题材不限玩法（肉鸽、生存、塔防、射击、养成均可）皆可免费蹭专题流量。</p>
-          <div class="event-meta">
-            <div><strong>优势：</strong>紧随春促结束后开启，流量干净不被大促打折稀释</div>
-          </div>
-          <div class="event-actions">
-            <a href="https://partner.steamgames.com/doc/marketing/upcoming_events" target="_blank" rel="noopener">Steamworks 官方入口 →</a>
-          </div>
-        </article>
-
-        <article class="event-card" data-cat="steam-themed" data-keywords="racing 竞速 赛车 漂移 摩托 载具 2027 4月 steam">
-          <div class="event-badges">
-            <span class="badge badge-steam">Steam 主题节 #7</span>
-            <span class="badge badge-free">100% 免费</span>
-          </div>
-          <h3 class="event-title">竞速 / 赛车节 (Racing Fest)</h3>
-          <div class="event-date">2027-04-12 – 2027-04-19</div>
-          <p class="event-desc">覆盖街机漂移、俯视角赛车、物理载具竞速与反重力飞艇等独立作品。</p>
-          <div class="event-meta">
-            <div><strong>入口：</strong>Steamworks 后台免费登记</div>
-          </div>
-          <div class="event-actions">
-            <a href="https://partner.steamgames.com/doc/marketing/upcoming_events" target="_blank" rel="noopener">Steamworks 官方入口 →</a>
-          </div>
-        </article>
-
-        <article class="event-card" data-cat="steam-themed" data-keywords="witch 女巫 魔法 魔药 炼金 治愈 奇幻 2027 4月 steam">
-          <div class="event-badges">
-            <span class="badge badge-steam">Steam 主题节 #8</span>
-            <span class="badge badge-free">100% 免费</span>
-          </div>
-          <h3 class="event-title">女巫 / 魔法节 (Witch Fest)</h3>
-          <div class="event-date">2027-04-22 – 2027-04-26</div>
-          <p class="event-desc">聚焦女巫、魔药酿造、扫帚飞行、奇幻生活模拟或暗黑巫术冒险。与 Wholesome Direct 受众高度重合，极适合二次元/手绘独立游戏。</p>
-          <div class="event-meta">
-            <div><strong>组合拳：</strong>4 月蹭女巫节 → 同期投 Wholesome Direct 夏季展 → 6 月冲新品节</div>
-          </div>
-          <div class="event-actions">
-            <a href="https://partner.steamgames.com/doc/marketing/upcoming_events" target="_blank" rel="noopener">Steamworks 官方入口 →</a>
-          </div>
-        </article>
-
-        <article class="event-card" data-cat="steam-themed" data-keywords="fighting 格斗 动作 对战 拳击 2027 4月 5月 steam">
-          <div class="event-badges">
-            <span class="badge badge-steam">Steam 主题节 #9</span>
-            <span class="badge badge-free">100% 免费</span>
-          </div>
-          <h3 class="event-title">格斗游戏节 (Fighting Fest)</h3>
-          <div class="event-date">2027-04-26 – 2027-05-03</div>
-          <p class="event-desc">面向 2D/3D 格斗、平台大乱斗、物理乱斗与武器决斗类独立游戏。</p>
-          <div class="event-meta">
-            <div><strong>入口：</strong>Steamworks 后台免费登记</div>
-          </div>
-          <div class="event-actions">
-            <a href="https://partner.steamgames.com/doc/marketing/upcoming_events" target="_blank" rel="noopener">Steamworks 官方入口 →</a>
-          </div>
-        </article>
-
-        <article class="event-card" data-cat="steam-themed" data-keywords="rts real-time strategy 即时战略 策略 兵团 塔防 2027 5月 steam">
-          <div class="event-badges">
-            <span class="badge badge-steam">Steam 主题节 #10</span>
-            <span class="badge badge-free">100% 免费</span>
-          </div>
-          <h3 class="event-title">即时战略节 (Real-Time Strategy / RTS Fest)</h3>
-          <div class="event-date">2027-05-10 – 2027-05-17</div>
-          <p class="event-desc">高付费率核心垂类！适合经典 RTS、简化单手微操 RTS、即时兵团战术与基地防守模拟。时间卡在 6 月新品节前 1 个月，天然做预热跳板。</p>
-          <div class="event-meta">
-            <div><strong>资格：</strong>须以实时战略调度为核心（纯回合制战棋通常不符）</div>
-          </div>
-          <div class="event-actions">
-            <a href="https://partner.steamgames.com/doc/marketing/upcoming_events" target="_blank" rel="noopener">Steamworks 官方入口 →</a>
-          </div>
-        </article>
-
-        <article class="event-card" data-cat="steam-themed" data-keywords="mountaineering 登山 攀岩 极限 冒险 徒步 2027 5月 6月 steam">
-          <div class="event-badges">
-            <span class="badge badge-steam">Steam 主题节 #11</span>
-            <span class="badge badge-free">100% 免费</span>
-          </div>
-          <h3 class="event-title">登山 / 攀岩节 (Mountaineering Fest)</h3>
-          <div class="event-date">2027-05-31 – 2027-06-03</div>
-          <p class="event-desc">物理攀爬、掘地求升系受苦挑战、雪山求生与登山叙事游戏。主播节目效果炸裂的细分小赛道，竞争极小。</p>
-          <div class="event-meta">
-            <div><strong>入口：</strong>Steamworks 后台免费登记</div>
-          </div>
-          <div class="event-actions">
-            <a href="https://partner.steamgames.com/doc/marketing/upcoming_events" target="_blank" rel="noopener">Steamworks 官方入口 →</a>
-          </div>
-        </article>
-
-        <!-- ===== 海外 / 亚太高含金量免费独立展 (6) ===== -->
-        <article class="event-card urgent" data-cat="global hot" data-keywords="tgs tokyo game show selected indie 80 东京电玩展 免费 80席 日本 sown">
-          <div class="event-badges">
-            <span class="badge badge-global">日本顶流免费资助</span>
-            <span class="badge badge-free">赞助商全包展位</span>
-            <span class="badge badge-hot">2–4月截稿</span>
-          </div>
-          <h3 class="event-title">TGS 东京电玩展「SELECTED INDIE 80」</h3>
-          <div class="event-date">通常 2–4 月免费征集 · 展会 9 月（东京）· 2027 细则【待官宣核验】</div>
-          <p class="event-desc">中文开发者最容易忽略的海外超级羊毛：由赞助商买单，全球选 80 个独立游戏团队<strong>免费在东京电玩展设展</strong>，并自动参评 SOWN 大奖（获全球日/英媒体曝光）。</p>
-          <div class="event-meta">
-            <div><strong>门槛：</strong>独立团队/小微公司均可免费报名，须提供可玩 Demo 与介绍视频</div>
-          </div>
-          <div class="event-actions">
-            <a href="https://tgs.nikkeibp.co.jp/" target="_blank" rel="noopener">TGS 东京电玩展官网 →</a>
-          </div>
-        </article>
-
-        <article class="event-card urgent" data-cat="global hot" data-keywords="indie live expo 日本 亚洲 中英日韩 四语 b站 youtube steam 免费">
-          <div class="event-badges">
-            <span class="badge badge-global">亚洲最大线上展</span>
-            <span class="badge badge-free">INDIE Waves 免费</span>
-            <span class="badge badge-hot">B站同步播</span>
-          </div>
-          <h3 class="event-title">INDIE Live Expo（春/冬一年两届）</h3>
-          <div class="event-date">每年春(约4月底)/冬(约11月)两届 · 2027 征集截止日【待官宣核验】</div>
-          <p class="event-desc">中/英/日/韩四语同步在 YouTube、Twitch、Steam、X 与 B 站直播。核心快闪环节「INDIE Waves」100% 免费提报，对中国独立游戏极友好。</p>
-          <div class="event-meta">
-            <div><strong>素材：</strong>约 30 秒宣传片 + 约 15 秒无字幕纯实机片段 + Steam 页链接（建议提前配好日/英简介）</div>
-          </div>
-          <div class="event-actions">
-            <a href="https://indie.live-expo.games/" target="_blank" rel="noopener">INDIE Live Expo 官网 →</a>
-          </div>
-        </article>
-
-        <article class="event-card" data-cat="global" data-keywords="taipei game show 台北国际电玩展 iga indie game award 免费 评选 1月">
-          <div class="event-badges">
-            <span class="badge badge-global">华语/亚太权威奖</span>
-            <span class="badge badge-free">免费评选 · 无需赴台</span>
-          </div>
-          <h3 class="event-title">台北国际电玩展 Indie Game Award (IGA)</h3>
-          <div class="event-date">IGA 2027 颁奖 2027-01-20 · 下一届通常 7–8 月开放免费报名</div>
-          <p class="event-desc">面向全球独立游戏开发者的免费奖项评选，<strong>不强制要求赴台参展</strong>。入围/获奖可直接拿到 Steam 台北电玩展官方专题页露出与中文/东南亚媒体报道。</p>
-          <div class="event-meta">
-            <div><strong>门槛：</strong>免费在线提交可玩构建，零差旅成本</div>
-          </div>
-          <div class="event-actions">
-            <a href="https://tgs.tca.org.tw/" target="_blank" rel="noopener">台北国际电玩展官网 →</a>
-          </div>
-        </article>
-
-        <article class="event-card" data-cat="global" data-keywords="day of the devs 海外 免费 非营利 sgf tga gdc 独立展">
-          <div class="event-badges">
-            <span class="badge badge-global">欧美顶级免费展</span>
-            <span class="badge badge-free">100% 免费非营利</span>
-          </div>
-          <h3 class="event-title">Day of the Devs（开发者之日）</h3>
-          <div class="event-date">联动 SGF(6月) / TGA(12月) / GDC · 2027 截止日【待官宣核验】</div>
-          <p class="event-desc">全球口碑第一的非营利独立游戏发布会（Double Fine × iam8bit 主办），零赞助插队、零露出费。入选即全球顶流媒体与大主播同步转播，愿望单爆发力极强。</p>
-          <div class="event-meta">
-            <div><strong>门槛：</strong>必须提供可玩试玩包供评委体验，重美术辨识度与机制创意，提前 2–4 个月投</div>
-          </div>
-          <div class="event-actions">
-            <a href="https://www.dayofthedevs.com/" target="_blank" rel="noopener">Day of the Devs 官网 →</a>
-          </div>
-        </article>
-
-        <article class="event-card" data-cat="global" data-keywords="wholesome direct 治愈 休闲 种田 可爱 cozy 海外 免费">
-          <div class="event-badges">
-            <span class="badge badge-global">海外顶流垂类展</span>
-            <span class="badge badge-free">100% 免费提报</span>
-          </div>
-          <h3 class="event-title">Wholesome Direct (Wholesome Games)</h3>
-          <div class="event-date">通常夏季举办 · 初春开放征集 · 2027 截止日【待官宣核验】</div>
-          <p class="event-desc">治愈、种田、开店、生活模拟、萌宠与非暴力探索游戏的欧美愿望单核弹，配套 Steam 官方特卖页，转化率极高。</p>
-          <div class="event-meta">
-            <div><strong>门槛：</strong>基调偏温暖/舒适/非暴力；需公开 Steam 页 + 高质感实机片段</div>
-          </div>
-          <div class="event-actions">
-            <a href="https://wholesomegames.com/" target="_blank" rel="noopener">Wholesome Games 官网 →</a>
-          </div>
-        </article>
-
-        <article class="event-card" data-cat="global" data-keywords="six one indie showcase demo days 全品类 免费 无付费墙 海外">
-          <div class="event-badges">
-            <span class="badge badge-global">海外免费独立展</span>
-            <span class="badge badge-free">零付费墙</span>
-          </div>
-          <h3 class="event-title">Six One Indie Showcase &amp; Demo Days</h3>
-          <div class="event-date">全年多档（Demo Days 紧贴新品节）· 2027 场次日【待官宣核验】</div>
-          <p class="event-desc">公开承诺 100% 免费、无广告费、无付费席位的独立游戏展与媒体，全品类开放，对无发行商的新人小团队极友好。</p>
-          <div class="event-meta">
-            <div><strong>门槛：</strong>全品类兼容；Demo Days 需提供可玩试玩版</div>
-          </div>
-          <div class="event-actions">
-            <a href="https://www.sixoneindie.com/" target="_blank" rel="noopener">Six One Indie 官网 →</a>
-          </div>
-        </article>
-
-        <!-- ===== 国内独立游戏展、大赛、Jam 与众筹新红利 (6) ===== -->
-        <article class="event-card urgent" data-cat="cn hot" data-keywords="ggj global game jam 2027 中国区 ciga gmhub 48小时 免费 正在报名">
-          <div class="event-badges">
-            <span class="badge badge-cn">国内 / 全球 Jam</span>
-            <span class="badge badge-free">线上免费报名</span>
-            <span class="badge badge-hot">正在报名中！</span>
-          </div>
-          <h3 class="event-title">Global Game Jam 2027（中国区 / CiGA）</h3>
-          <div class="event-date">2026-12-01 已开启报名 · 活动 2027-01-25 – 01-31</div>
-          <p class="event-desc">眼下就能报的真实窗口！支持线上与全国多城线下站点，48 小时快速验证核心玩法、找程序/美术搭档，还能顺手发 B 站/小红书拿第一批关注。</p>
-          <div class="event-meta">
-            <div><strong>双官网入口：</strong>CiGA 与 GmHub 同步开放报名</div>
-          </div>
-          <div class="event-actions">
-            <a href="https://www.ciga.me/" target="_blank" rel="noopener">CiGA 官网 →</a>
-            <a href="https://www.gmhub.com/" target="_blank" rel="noopener">GmHub 报名页 →</a>
-          </div>
-        </article>
-
-        <article class="event-card urgent" data-cat="cn hot" data-keywords="小红书 众筹薯 社区众筹 独立游戏 2027 1月 种子用户 免费 冷启动">
-          <div class="event-badges">
-            <span class="badge badge-cn">国内新流量红利</span>
-            <span class="badge badge-free">新平台冷启动期</span>
-            <span class="badge badge-hot">2027.1 正式上线</span>
-          </div>
-          <h3 class="event-title">小红书「众筹薯」社区众筹（独立游戏首期重点）</h3>
-          <div class="event-date">2026 年底上线「众筹薯」· 2027 年 1 月正式推社区众筹</div>
-          <p class="event-desc">2027 年国内最值得抢跑的新红利通道！小红书官方把<strong>独立游戏</strong>列为社区众筹首期重点品类，非常适合处于 Demo 阶段、有独特美术或玩法卖点的团队攒第一批付费种子玩家与平台流量扶持。</p>
-          <div class="event-meta">
-            <div><strong>入口方式：</strong>在小红书 App 内搜索官方账号「众筹薯」关注征集与入驻细则【具体佣金与门槛以官方最新公告为准】</div>
-          </div>
-          <div class="event-actions">
-            <a href="https://www.xiaohongshu.com/" target="_blank" rel="noopener">打开小红书搜「众筹薯」 →</a>
-          </div>
-        </article>
-
-        <article class="event-card" data-cat="cn" data-keywords="indieplay weplay ciga 中国独立游戏大赛 免费展位 日本 2027 4月 11月">
-          <div class="event-badges">
-            <span class="badge badge-cn">国内头号大赛&amp;展</span>
-            <span class="badge badge-free">大赛免费 · 入围送展位</span>
-          </div>
-          <h3 class="event-title">indiePlay 中国独立游戏大赛 &amp; WePlay 文化展</h3>
-          <div class="event-date">大赛通常 5–7 月征集 · 11 月上海展 · WePlay Japan 2027-04【通道待核验】</div>
-          <p class="event-desc">国内含金量最高且真给免费兜底的大赛：报名 100% 免费（2026 年为 5/13–7/17），<strong>入围作品直接在 11 月 WePlay 现场获赠免费试玩展位</strong>。另官宣 2027 年 4 月举办 WePlay Expo Japan。</p>
-          <div class="event-meta">
-            <div><strong>门槛：</strong>可玩 Demo（个人/学生/小团队均可，无国内版号限制）</div>
-          </div>
-          <div class="event-actions">
-            <a href="https://www.ciga.me/" target="_blank" rel="noopener">CiGA / indiePlay 官网 →</a>
-          </div>
-        </article>
-
-        <article class="event-card" data-cat="cn" data-keywords="cgj ciga game jam 夏季 7月 免费 原型">
-          <div class="event-badges">
-            <span class="badge badge-cn">国内 Game Jam</span>
-            <span class="badge badge-free">免费 / 低押金</span>
-          </div>
-          <h3 class="event-title">CiGA Game Jam (CGJ 夏季场)</h3>
-          <div class="event-date">通常每年 7 月举办 · 2027 具体日期【待官宣核验】</div>
-          <p class="event-desc">华语区规模最大的 48 小时极限开发活动，优秀作品可直接联动入围 indiePlay 并在 WePlay 现场展示。</p>
-          <div class="event-meta">
-            <div><strong>入口：</strong>CiGA 与 GmHub 平台发布公告</div>
-          </div>
-          <div class="event-actions">
-            <a href="https://www.ciga.me/" target="_blank" rel="noopener">CiGA 官网 →</a>
-          </div>
-        </article>
-
-        <article class="event-card" data-cat="cn" data-keywords="核聚变 g-fusion 机核 gcores taptap 独立游戏区 深圳 北京 免费试玩">
-          <div class="event-badges">
-            <span class="badge badge-cn">国内顶级玩家展</span>
-            <span class="badge badge-free">精选免费试玩位</span>
-          </div>
-          <h3 class="event-title">核聚变 (G-Fusion，机核网 × TapTap 独立游戏区)</h3>
-          <div class="event-date">通常 6 月(深圳) &amp; 10 月(北京) · 2027 征集期【待官宣核验】</div>
-          <p class="event-desc">国内单机与 Steam 核心玩家密度最高的线下嘉年华之一。独立游戏区常联动 TapTap Indie Games Pass 开放精选免费试玩位，现场扫码加愿望单转化率极高。</p>
-          <div class="event-meta">
-            <div><strong>门槛：</strong>提前数月提交可玩 Demo 参与筛选</div>
-          </div>
-          <div class="event-actions">
-            <a href="https://www.gcores.com/" target="_blank" rel="noopener">机核网官网 →</a>
-          </div>
-        </article>
-
-        <article class="event-card" data-cat="cn" data-keywords="chinajoy game connection indie game 上海 7月 大赛 线上盛典 steam 蒸汽平台 indienova">
-          <div class="event-badges">
-            <span class="badge badge-cn">国内大赛&amp;线上专题</span>
-            <span class="badge badge-free">大赛/线上盛典可报</span>
-          </div>
-          <h3 class="event-title">ChinaJoy × Game Connection INDIE GAME 盛典</h3>
-          <div class="event-date">大赛通常 2–6 月征集 · 展会 7 月底(上海) · 2027 细则【待官宣核验】</div>
-          <p class="event-desc">除线下 B2B 对接外，同期常在 Steam 与蒸汽平台举办线上专题盛典。零预算团队优先投<strong>开发大奖评选与线上专题</strong>（标准线下商业展位为付费，切勿盲目烧钱）。</p>
-          <div class="event-meta">
-            <div><strong>国内资讯聚合：</strong>同步关注 indienova 活动专栏防漏报</div>
-          </div>
-          <div class="event-actions">
-            <a href="https://www.game-connection.com/" target="_blank" rel="noopener">Game Connection 官网 →</a>
-            <a href="https://indienova.com/" target="_blank" rel="noopener">indienova 社区 →</a>
-          </div>
-        </article>
-
-        <!-- ===== 全球第三方实时追踪库 (5) ===== -->
-        <article class="event-card urgent" data-cat="tracker hot" data-keywords="how to market a game htmga festival database 第三方 steam 虚拟节 表格 免费">
-          <div class="event-badges">
-            <span class="badge badge-db">全球第一总库</span>
-            <span class="badge badge-free">免费公开表格</span>
-          </div>
-          <h3 class="event-title">How To Market A Game — 全球 Steam 第三方活动库</h3>
-          <div class="event-date">全年实时滚动更新（欧美独立开发者公认基准表）</div>
-          <p class="event-desc">Chris Zukowski 维护的海外第三方 Steam 虚拟节实时库，收录上百个区域节、题材节与发行商联动节，明确标注是否免费、是否有 Steam 特卖主页及截稿日。</p>
-          <div class="event-meta">
-            <div><strong>实操法：</strong>每月 1 号刷一次，把未来 90 天匹配你标签且免费的第三方节批量全投</div>
-          </div>
-          <div class="event-actions">
-            <a href="https://howtomarketagame.com/festivals/" target="_blank" rel="noopener">打开 HTMAG 活动总库 →</a>
-          </div>
-        </article>
-
-        <article class="event-card" data-cat="tracker" data-keywords="game conference guide gameconfguide 日历 google calendar 全球 展会">
-          <div class="event-badges">
-            <span class="badge badge-db">可同步日历</span>
-            <span class="badge badge-free">免费查询</span>
-          </div>
-          <h3 class="event-title">Game Conference Guide（全球游戏展日历库）</h3>
-          <div class="event-date">全年实时更新 · 支持一键订阅至 Google/Apple 日历</div>
-          <p class="event-desc">Reddit r/gamedev 最常推荐的全球展会与截稿日追踪站，支持按地区、线上/线下、免费/付费筛选（注意筛掉高价 B2B 付费展）。</p>
-          <div class="event-meta">
-            <div><strong>亮点：</strong>直接把截稿日同步进手机日历防遗忘</div>
-          </div>
-          <div class="event-actions">
-            <a href="https://gameconfguide.com/" target="_blank" rel="noopener">访问 Game Conference Guide →</a>
-          </div>
-        </article>
-
-        <article class="event-card" data-cat="tracker" data-keywords="the indie houses festival calendar 独立发行商联盟 欧美 活动">
-          <div class="event-badges">
-            <span class="badge badge-db">独立发行商联盟库</span>
-            <span class="badge badge-free">免费查阅</span>
-          </div>
-          <h3 class="event-title">The Indie Houses Festival Calendar</h3>
-          <div class="event-date">持续更新（多家海外独立发行商联合维护）</div>
-          <p class="event-desc">专注北美及国际独立游戏线上/线下展会与截稿日期的权威公开日历，非常适合计划找欧美独立发行商或冲欧美流量的团队。</p>
-          <div class="event-meta">
-            <div><strong>特点：</strong>清晰区分活动日与报名截稿日</div>
-          </div>
-          <div class="event-actions">
-            <a href="https://theindiehouses.org/festivals" target="_blank" rel="noopener">打开 Indie Houses 日历 →</a>
-          </div>
-        </article>
-
-        <article class="event-card" data-cat="tracker" data-keywords="nextwishlist steamdb steam 活动 后台 数据库 追踪">
-          <div class="event-badges">
-            <span class="badge badge-db">Steam 节点追踪</span>
-            <span class="badge badge-free">免费查询</span>
-          </div>
-          <h3 class="event-title">NextWishlist &amp; SteamDB 活动追踪</h3>
-          <div class="event-date">全年实时更新（含 Steam 后台未官宣活动嗅探）</div>
-          <p class="event-desc">NextWishlist 按时间线追踪近期 Steam 活动与报名截止日；SteamDB 可直接看到 Steam 后台即将上线的各类第三方特卖专题，两者配合几乎不会漏网。</p>
-          <div class="event-meta">
-            <div><strong>双入口：</strong>免登录均可直接查阅</div>
-          </div>
-          <div class="event-actions">
-            <a href="https://nextwishlist.com/" target="_blank" rel="noopener">NextWishlist →</a>
-            <a href="https://steamdb.info/sales/history/" target="_blank" rel="noopener">SteamDB 特卖追踪 →</a>
-          </div>
-        </article>
-
-        <article class="event-card" data-cat="tracker" data-keywords="keymailer lurkit terminals 主播 发key 免费 曝光 平台">
-          <div class="event-badges">
-            <span class="badge badge-db">主播免费发 Key 平台</span>
-            <span class="badge badge-free">基础发 Key 免费</span>
-          </div>
-          <h3 class="event-title">Keymailer / Lurkit / Terminals（海外主播发 Key 平台）</h3>
-          <div class="event-date">长期可用（新品节前 3–4 周发 Demo Key 效果最佳）</div>
-          <p class="event-desc">除人工发邮件外，海外大量中小主播会在 Keymailer 与 Lurkit 主动领新游 Key。平台自动核验主播真实粉丝数，大幅降低被假主播骗 Key 转卖 G2A 的风险。</p>
-          <div class="event-meta">
-            <div><strong>提醒：</strong>基础发布与审核免费，高级推广位为付费【具体免费额度以各官网最新条款为准】</div>
-          </div>
-          <div class="event-actions">
-            <a href="https://www.keymailer.co/" target="_blank" rel="noopener">Keymailer →</a>
-            <a href="https://www.lurkit.com/" target="_blank" rel="noopener">Lurkit →</a>
-          </div>
-        </article>
-
-      </div>
-    </section>
-
-    <section class="content-section">
-      <h2>报名前必查：决定能不能过审、能不能拿愿望单的 4 件套</h2>
-      <div class="checklist-grid">
-        <div class="info-card">
-          <h3>1. 提前 2–4 个月排期送审</h3>
-          <p>海外免费独立展与第三方 Steam 节普遍提前 60–120 天截稿；且 2027 年 Steam 审核排队已变慢，Demo 务必提前 3–4 周提审。</p>
-        </div>
-        <div class="info-card">
-          <h3>2. 公开 Coming Soon 页 + 准标签</h3>
-          <p>Steam 主题节按核心标签自动筛资格；海外展评委第一眼点你的 Steam 链接。没开商店页等于白跑展会。</p>
-        </div>
-        <div class="info-card">
-          <h3>3. 15–30 秒无废话实机 + 可玩 Demo</h3>
-          <p>INDIE Live Expo、TGS Indie 80、Day of the Devs 全吃实机。前 5 秒直接放最爽核心循环，严禁放 8 秒工作室 Logo。</p>
-        </div>
-        <div class="info-card">
-          <h3>4. 过得了 184×69 测试的胶囊图</h3>
-          <p>活动专题页全是小图列表，Logo 糊掉直接腰斩点击率。可用本站免费纯本地工具自检：<a href="./">Steam 胶囊图 184×69 预览裁切器</a> / <a href="steam-revenue-calculator.html">愿望单净收入测算器</a>。</p>
-        </div>
-      </div>
-
-      <div class="contact-strip">
-        <div>
-          <strong style="color:#fff; font-size:0.98rem;">发现新活动漏收、截止日变动，或想领「肉鸽 / 模拟经营 50 位海外垂直主播实名表 + 英文发 Key 模板」？</strong>
-          <div style="font-size:0.84rem; color:#9bb1c5; margin-top:4px;">本表免费公益维护，欢迎直接发邮件补充活动链接、纠错或交流独立游戏冷启动：<code>2651172908lyf@gmail.com</code></div>
-        </div>
-        <div class="btn-row" style="margin-top:0;">
-          <button type="button" id="btn-copy-email" class="btn-secondary">复制邮箱</button>
-          <a class="btn btn-primary" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=2651172908lyf@gmail.com&amp;su=%E4%BA%A4%E6%B5%81%E6%88%96%E8%A1%A5%E5%85%85%EF%BC%9A2027%20Steam%20%E5%85%8D%E8%B4%B9%E6%B5%81%E9%87%8F%E6%97%A5%E5%8E%86" target="_blank" rel="noopener">发邮件交流 / 补充活动</a>
-        </div>
-      </div>
-    </section>
+    <div class="mini-footer-bar">
+      <div><strong>报名硬前提：</strong>提前 2–4 月排期 · 已公开 Coming Soon 页 · 30s 无废话实机 + 可玩 Demo · <a href="./">184×69 胶囊图本地自检</a></div>
+      <div>纠错 / 补充入口 / 领「肉鸽&amp;模拟经营 50 海外主播表」：<a href="mailto:2651172908lyf@gmail.com">2651172908lyf@gmail.com</a></div>
+    </div>
   </main>
 
-  <footer class="site-footer">
+  <footer class="site-footer" style="margin-top:22px; padding:18px 0;">
     <div class="container footer-inner">
-      <div>© 2026–2027 独立游戏免费流量日历 · 纯前端静态页，与 Valve Corporation / Steam 无隶属关系。</div>
+      <div>© 2026–2027 独立游戏免费流量日历 · 2026-12-22 核验 · 与 Valve / Steam 无隶属关系</div>
       <div class="footer-links">
         <a href="steam-festivals-cn.html">2027 免费日历</a>
         <a href="./">胶囊图预览器</a>
         <a href="steam-revenue-calculator.html">净收入测算</a>
-        <a href="steam-capsule-sizes-2026.html">2026 胶囊尺寸表</a>
-        <a href="about.html">关于</a>
+        <a href="steam-capsule-sizes-2026.html">2026 尺寸表</a>
       </div>
     </div>
   </footer>
 
   <script>
     (function () {
-      const cards = Array.from(document.querySelectorAll('#event-grid .event-card'));
+      const rows = Array.from(document.querySelectorAll('.ev-row'));
       const chips = Array.from(document.querySelectorAll('.chip'));
-      const searchInput = document.getElementById('event-search');
-      const countEl = document.getElementById('visible-count');
-      const toastEl = document.getElementById('copy-toast');
-      let activeFilter = 'all';
+      const qInput = document.getElementById('q');
+      const toast = document.getElementById('toast');
+      let filter = 'all';
 
-      function applyFilters() {
-        const q = (searchInput.value || '').trim().toLowerCase();
-        let shown = 0;
-        cards.forEach((card) => {
-          const cats = (card.dataset.cat || '').split(/\s+/);
-          const hay = (card.textContent + ' ' + (card.dataset.keywords || '')).toLowerCase();
-          const matchCat = activeFilter === 'all' || cats.includes(activeFilter);
-          const matchQ = !q || hay.includes(q);
-          const ok = matchCat && matchQ;
-          card.classList.toggle('hidden-card', !ok);
-          if (ok) shown++;
+      function apply() {
+        const q = (qInput.value || '').trim().toLowerCase();
+        rows.forEach((r) => {
+          const okF = filter === 'all' || r.dataset.c === filter;
+          const hay = (r.textContent + ' ' + (r.dataset.k || '')).toLowerCase();
+          const okQ = !q || hay.includes(q);
+          r.classList.toggle('hidden-item', !(okF && okQ));
         });
-        countEl.textContent = `当前显示 ${shown} / ${cards.length} 条真实官方入口`;
       }
 
-      chips.forEach((chip) => {
-        chip.addEventListener('click', () => {
-          chips.forEach((c) => c.classList.remove('active'));
-          chip.classList.add('active');
-          activeFilter = chip.dataset.filter;
-          applyFilters();
-        });
-      });
-
-      searchInput.addEventListener('input', applyFilters);
-
-      function showToast(msg) {
-        toastEl.textContent = msg;
-        clearTimeout(window.__t);
-        window.__t = setTimeout(() => { toastEl.textContent = ''; }, 3200);
-      }
+      chips.forEach((c) => c.addEventListener('click', () => {
+        chips.forEach((x) => x.classList.remove('active'));
+        c.classList.add('active');
+        filter = c.dataset.f;
+        apply();
+      }));
+      qInput.addEventListener('input', apply);
 
       document.getElementById('btn-copy-md').addEventListener('click', async () => {
-        const visible = cards.filter((c) => !c.classList.contains('hidden-card'));
-        const lines = [
-          '# 2026–2027 独立游戏免费流量日历与全球展会全表',
-          '',
-          '| 活动名称 | 日期 / 窗口 | 官方入口 |',
-          '| :--- | :--- | :--- |'
-        ];
-        visible.forEach((c) => {
-          const title = c.querySelector('.event-title').textContent.trim();
-          const date = c.querySelector('.event-date').textContent.trim();
-          const link = c.querySelector('.event-actions a')?.href || '';
-          lines.push(`| ${title} | ${date} | ${link} |`);
+        const visible = rows.filter((r) => !r.classList.contains('hidden-item'));
+        const out = ['# 2027 独立游戏免费流量日历（官网直达）', '', '| 时间 | 活动 / 入口 | 官网链接 |', '| :--- | :--- | :--- |'];
+        visible.forEach((r) => {
+          const d = r.querySelector('.ev-date')?.textContent.trim() || '常驻';
+          const n = r.querySelector('.ev-name')?.textContent.trim() || '';
+          out.push(`| ${d} | ${n} | ${r.href} |`);
         });
-        lines.push('', '在线免费检索版：https://byrnn.github.io/steam-capsule-previewer/steam-festivals-cn.html');
         try {
-          await navigator.clipboard.writeText(lines.join('\n'));
-          showToast(`已复制当前筛选的 ${visible.length} 条活动 Markdown 表格！`);
-        } catch (e) {
-          showToast('浏览器未授权剪贴板，请手动选中复制。');
-        }
-      });
-
-      document.getElementById('btn-copy-email').addEventListener('click', async () => {
-        try {
-          await navigator.clipboard.writeText('2651172908lyf@gmail.com');
-          showToast('已复制邮箱：2651172908lyf@gmail.com');
-        } catch (e) {
-          showToast('请手动复制：2651172908lyf@gmail.com');
-        }
+          await navigator.clipboard.writeText(out.join('\n'));
+          toast.textContent = `已复制 ${visible.length} 条官网入口`;
+          setTimeout(() => { toast.textContent = ''; }, 2500);
+        } catch (e) { toast.textContent = '复制失败，请手动复制'; }
       });
     })();
   </script>
