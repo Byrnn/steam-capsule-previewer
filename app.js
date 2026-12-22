@@ -54,7 +54,7 @@
   // Configure your direct checkout URL here (Ko-fi / Creem / Gumroad / PayPal.me)
   // Leave empty to use direct email order intake.
   const CHECKOUT_URL = "";
-  const ORDER_EMAIL = "3141752050@qq.com";
+  const ORDER_EMAIL = "2651172908lyf@gmail.com";
 
   const state = {
     bgImg: null,
