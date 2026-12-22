@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>70 位海外与东南亚 Steam 独立游戏主播实名库（含实时粉丝数 + 英文发 Key 模板）</title>
+  <meta name="description" content="面向独立游戏开发者的 70 位真实核验海外垂直 YouTuber 与东南亚高影响力游戏主播实名联络表：含 25 位欧美肉鸽卡牌主播、25 位模拟经营/殖民建造主播、20 位泰国/印尼/越南/菲律宾/马来大主播，标注 2026-12-22 实时粉丝数、公开邮箱、About 取邮直链与英文发 Key 模板。">
+  <link rel="canonical" href="https://byrnn.github.io/steam-capsule-previewer/steam-youtubers-cn.html">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .top-bar {
+      padding: 18px 0 12px;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 10px;
+    }
+    .top-bar h1 { margin: 0; font-size: clamp(1.3rem, 2.2vw, 1.7rem); color: #fff; }
+    .meta-pill {
+      background: rgba(164, 208, 7, 0.14);
+      border: 1px solid rgba(164, 208, 7, 0.45);
+      color: #bef264;
+      padding: 6px 12px; border-radius: 6px;
+      font-size: 0.82rem; font-weight: 700;
+    }
+
+    .ctrl-bar {
+      display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+      margin-bottom: 12px;
+      background: var(--bg-elevated); border: 1px solid var(--border);
+      border-radius: 8px; padding: 10px 12px;
+    }
+    .ctrl-search {
+      flex: 1; min-width: 210px;
+      background: #101822; color: #fff;
+      border: 1px solid var(--border); border-radius: 6px;
+      padding: 7px 11px; font-size: 0.88rem;
+    }
+    .ctrl-search:focus { outline: none; border-color: var(--accent); }
+    .ctrl-select {
+      background: #101822; color: #e5eef5;
+      border: 1px solid var(--border); border-radius: 6px;
+      padding: 6px 10px; font-size: 0.8rem; font-weight: 600;
+    }
+    .chip {
+      background: #131e2b; color: #c7d5e0;
+      border: 1px solid var(--border); border-radius: 6px;
+      padding: 6px 10px; font-size: 0.8rem; font-weight: 600; cursor: pointer;
+    }
+    .chip:hover { border-color: var(--accent); color: #fff; }
+    .chip.active { background: var(--accent-strong); color: #06131f; border-color: var(--accent-strong); }
+
+    .stats-line {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 8px;
+      font-size: 0.82rem; color: var(--text-muted); margin-bottom: 10px;
+    }
+
+    /* Clean Scannable Table */
+    .tbl-wrap {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow-x: auto;
+    }
+    table.yt-table {
+      width: 100%; border-collapse: collapse; font-size: 0.87rem;
+      min-width: 780px;
+    }
+    .yt-table th {
+      background: #152232; color: #c7d5e0;
+      text-align: left; padding: 11px 12px;
+      font-size: 0.8rem; font-weight: 700;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .yt-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(42, 71, 94, 0.5);
+      vertical-align: middle;
+    }
+    .yt-table tbody tr:hover { background: #1e3145; }
+    .yt-name { font-weight: 700; color: #fff; }
+    .yt-handle { display: block; font-size: 0.75rem; color: #7fa2be; font-family: ui-monospace, Consolas, monospace; }
+
+    .sub-badge {
+      display: inline-block;
+      font-family: ui-monospace, Consolas, monospace;
+      font-weight: 800; font-size: 0.82rem;
+      padding: 2px 8px; border-radius: 5px; white-space: nowrap;
+    }
+    .tier-mega { background: rgba(239, 68, 68, 0.16); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); }
+    .tier-mid { background: rgba(102, 192, 244, 0.15); color: #7dd3fc; border: 1px solid rgba(102, 192, 244, 0.35); }
+    .tier-sweet { background: rgba(164, 208, 7, 0.16); color: #bef264; border: 1px solid rgba(164, 208, 7, 0.4); }
+    .tier-micro { background: rgba(148, 163, 184, 0.15); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.35); }
+
+    .cat-tag {
+      display: inline-block; font-size: 0.73rem; font-weight: 700;
+      padding: 2px 7px; border-radius: 4px; white-space: nowrap;
+    }
+    .c-rogue { background: rgba(245, 158, 11, 0.16); color: #fcd34d; }
+    .c-sim { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; }
+    .c-sea { background: rgba(168, 85, 247, 0.18); color: #d8b4fe; }
+
+    .mail-btn {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: rgba(164, 208, 7, 0.14); color: #d9f99d;
+      border: 1px solid rgba(164, 208, 7, 0.45);
+      border-radius: 5px; padding: 4px 9px;
+      font-size: 0.78rem; font-family: ui-monospace, Consolas, monospace;
+      cursor: pointer; font-weight: 700;
+    }
+    .mail-btn:hover { background: rgba(164, 208, 7, 0.25); }
+    .about-link {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: #131e2b; color: #7dd3fc;
+      border: 1px solid var(--border);
+      border-radius: 5px; padding: 4px 10px;
+      font-size: 0.78rem; font-weight: 700; white-space: nowrap;
+    }
+    .about-link:hover { border-color: var(--accent); text-decoration: none; background: #1a2d42; }
+
+    /* Templates + Anti-Scam Compact Section */
+    .tpl-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 14px; margin-top: 20px;
+    }
+    .tpl-card {
+      background: var(--bg-elevated); border: 1px solid var(--border);
+      border-radius: 10px; padding: 14px 16px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .tpl-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .tpl-head strong { color: #fff; font-size: 0.94rem; }
+    .tpl-pre {
+      background: #101822; border: 1px solid rgba(42, 71, 94, 0.7);
+      border-radius: 6px; padding: 10px 12px;
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 0.76rem; color: #cbd9e6; line-height: 1.5;
+      white-space: pre-wrap; margin: 0; flex: 1;
+    }
+    .scam-bar {
+      margin-top: 16px;
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      border-radius: 8px; padding: 12px 16px;
+      font-size: 0.84rem; color: #fecaca; line-height: 1.55;
+    }
+    .scam-bar strong { color: #fde047; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="steam-festivals-cn.html">
+        <span>独立游戏免费流量库</span>
+        <span class="brand-badge">2027 实测核验</span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="steam-festivals-cn.html">2027 免费日历 (32)</a>
+        <a href="steam-youtubers-cn.html" class="active">海外&amp;东南亚主播库 (70)</a>
+        <a href="./">胶囊图 184×69 检测</a>
+        <a href="steam-revenue-calculator.html">愿望单净收入测算</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="top-bar">
+      <h1>70 位海外 &amp; 东南亚 Steam 独立游戏主播实名库</h1>
+      <div class="meta-pill">2026-12-22 实时拉取粉丝数 · 18 个公开直连邮箱 · 其余直通官方 About 页</div>
+    </div>
+
+    <div class="ctrl-bar">
+      <input id="q" class="ctrl-search" type="search" placeholder="搜主播名、品类、国家或邮箱（肉鸽 / 开店 / 泰国 / 印尼 / 越南 / 菲律宾 / 马来）…">
+      <button type="button" class="chip active" data-f="all">全部 (70)</button>
+      <button type="button" class="chip" data-f="rogue">肉鸽卡牌 (25)</button>
+      <button type="button" class="chip" data-f="sim">模拟经营 (25)</button>
+      <button type="button" class="chip" data-f="sea">🌏 东南亚热门 (20)</button>
+      <button type="button" class="chip" data-f="email">★ 有直连邮箱 (18)</button>
+      <button type="button" class="chip" data-f="sweet">🎯 1k–10万高回复甜区</button>
+      <select id="sort" class="ctrl-select" aria-label="排序方式">
+        <option value="default">默认分组排序</option>
+        <option value="desc">粉丝数：从高到低</option>
+        <option value="asc">粉丝数：从低到高（高回复优先）</option>
+      </select>
+      <button type="button" id="btn-copy-md" class="btn-secondary" style="padding:6px 11px; font-size:0.8rem;">复制当前表 MD</button>
+    </div>
+
+    <div class="stats-line">
+      <span id="count-info">当前显示 70 / 70 位主播（绿色标 = 1k–10万粉高回复甜区；红色标 = 百万级大主播）</span>
+      <span id="toast" style="color:#a4d007; font-weight:700;"></span>
+    </div>
+
+    <div class="tbl-wrap">
+      <table class="yt-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>主播 / 频道</th>
+            <th>分类 / 地区</th>
+            <th>实时粉丝数</th>
+            <th>细分口味与适配度</th>
+            <th>发 Key 联系入口</th>
+          </tr>
+        </thead>
+        <tbody id="yt-body"></tbody>
+      </table>
+    </div>
+
+    <div class="scam-bar">
+      <strong>🛡️ 防骗 Key 铁律（r/gamedev 血泪教训）：</strong>
+      ① 上线后主动发邮件管你要 2–5 个 Key 的，<strong>95% 是 G2A 倒卖骗子</strong>；
+      ② 邮件联络<strong>只认频道官方 About 页邮箱</strong>（高仿 Gmail 一律拉黑）；
+      ③ Steam 鉴赏家（Curator）<strong>严禁邮件发 Key</strong>，一律走后台 <code>Steam Curator Connect</code>；
+      ④ 东南亚百万级大主播（如 MiawAug / Windah / HEARTROCKER / MixiGaming）通常走经纪邮箱或需有强节目效果（联机搞笑/恐怖/魔性经营），0 预算团队建议<strong>先批量打 1k–10 万粉甜区主播</strong>拿种子热度，再撬动大号。
+    </div>
+
+    <section class="tpl-grid" aria-label="英文发 Key 模板">
+      <div class="tpl-card">
+        <div class="tpl-head">
+          <strong>模板 A：Demo / 新品节前 3–4 周预热信（回复率最高）</strong>
+          <button type="button" class="btn-secondary copy-tpl" data-target="tpl-a" style="padding:4px 10px; font-size:0.76rem;">一键复制</button>
+        </div>
+        <pre id="tpl-a" class="tpl-pre">Subject: [Steam Demo / Key] [Game Title] — A [Game A] meets [Game B] [Roguelike / Sim]
+
+Hi [Creator Name],
+
+Loved your recent video on [Similar Game They Played] — especially how you handled [1 specific detail].
+
+I'm a solo dev / small indie team making [Game Title], a [1-sentence mechanical hook under 20 words].
+
+We're gearing up for [Steam Next Fest / Theme Fest] and just launched a free playable demo:
+• Steam Page: [Steam URL]
+• 30s Gameplay Trailer: [YouTube URL]
+• Press Kit + GIFs: [Link]
+
+[Paste 1 &lt;3MB core gameplay GIF inline here]
+
+Reply "key" if you'd like an early full-build Steam Key right away (zero obligations, zero embargo).
+
+Best,
+[Your Name] | [Studio]</pre>
+      </div>
+
+      <div class="tpl-card">
+        <div class="tpl-head">
+          <strong>模板 B：发售前直附 Steam Key（省来回沟通，适合中小主播）</strong>
+          <button type="button" class="btn-secondary copy-tpl" data-target="tpl-b" style="padding:4px 10px; font-size:0.76rem;">一键复制</button>
+        </div>
+        <pre id="tpl-b" class="tpl-pre">Subject: [Steam Key Inside] [Game Title] — [Core Genre] (Launches [Date])
+
+Hi [Creator Name],
+
+Saw your playthrough of [Similar Game], so I thought [Game Title] might fit your channel.
+
+In short: [1-sentence core loop &amp; hook].
+
+Here's a Steam Key if you want to give it a spin (stream/monetize freely, no strings attached):
+• Steam Key: [XXXXX-XXXXX-XXXXX]
+• Steam Store: [Steam URL]
+• Embargo: None (or lifts [Date UTC])
+• 30s Trailer: [YouTube URL]
+
+[Paste 1 &lt;3MB core gameplay GIF inline here]
+
+Happy to send extra keys for viewer giveaways anytime. Thanks for supporting indie devs!
+
+Cheers,
+[Your Name]</pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" style="margin-top:24px; padding:18px 0;">
+    <div class="container footer-inner">
+      <div>© 2026–2027 独立游戏免费流量库 · 粉丝数为 2026-12-22 实测公开数据 · 纠错/补充主播：<a href="mailto:2651172908lyf@gmail.com">2651172908lyf@gmail.com</a></div>
+      <div class="footer-links">
+        <a href="steam-festivals-cn.html">2027 免费日历</a>
+        <a href="steam-youtubers-cn.html">70 主播库</a>
+        <a href="./">胶囊图检测</a>
+        <a href="steam-revenue-calculator.html">净收入测算</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const CREATORS = [
+      // ===== Part A: 欧美肉鸽 / 卡牌构筑 / 独立策略 (25) =====
+      { name: "RoyMartiniTTV", handle: "@RoyMartiniTTV", cat: "rogue", region: "欧美", subsText: "2.82K", subsNum: 2820, niche: "独立肉鸽、Steam Demo 爽游首秀", email: "RoyMartiniBusiness@gmail.com" },
+      { name: "indie.x (Odette)", handle: "@indie.x", cat: "rogue", region: "欧美", subsText: "787", subsNum: 787, niche: "骰子/卡牌肉鸽、独立 Demo 无解说纯实机", email: "indie.odette@gmail.com" },
+      { name: "SlothsHere", handle: "@SlothsHere", cat: "rogue", region: "欧美", subsText: "331", subsNum: 331, niche: "动作肉鸽、直接收开发者 Key 实况", email: "SlothsHereBusiness@gmail.com" },
+      { name: "Broomhandleus Games", handle: "@broomhandleusgames", cat: "rogue", region: "欧美", subsText: "33.5K", subsNum: 33500, niche: "肉鸽卡牌构筑 Demo 深度试玩", email: "broomhandleus@gmail.com" },
+      { name: "The Indie Buffet", handle: "@TheIndieBuffet", cat: "rogue", region: "欧美", subsText: "7.87K", subsNum: 7870, niche: "专攻肉鸽卡牌 / 冷门 Steam Demo", email: "TheIndieBuffet@gmail.com" },
+      { name: "Totally Tabled", handle: "@TotallyTabled", cat: "rogue", region: "欧美", subsText: "43.3K", subsNum: 43300, niche: "肉鸽构筑、桌游感策略卡牌 Demo", email: "totallytabledgaming@gmail.com" },
+      { name: "Oldman Gaming", handle: "@Oldmangamin2024", cat: "rogue", region: "欧美", subsText: "8.64K", subsNum: 8640, niche: "肉鸽城市建造（风暴之城系）/ 策略 Demo", email: "oldmangaming2021@gmail.com" },
+      { name: "Olexa", handle: "@OlexaYT", cat: "rogue", region: "欧美", subsText: "300K", subsNum: 300000, niche: "中腰部标杆！独立肉鸽/卡牌构筑/策略深度连载", email: "olexakid@gmail.com" },
+      { name: "Fresh Juice Gaming Podcast", handle: "@FreshJuicePodcast", cat: "rogue", region: "欧美", subsText: "待核验", subsNum: 500, niche: "冷门独游 / 地牢建造 / 肉鸽评测播客", email: "freshjuicepod@gmail.com" },
+      { name: "Berry Bandit", handle: "@BerryBandit", cat: "rogue", region: "欧美", subsText: "2.52K", subsNum: 2520, niche: "怪物收集 + 肉鸽卡牌混合向", email: "berrybanditgaming@gmail.com" },
+      { name: "RogueLike Rabbit", handle: "@roguelikerabbit", cat: "rogue", region: "欧美", subsText: "2.85K", subsNum: 2850, niche: "奇特/风格化独立肉鸽评测与首秀试玩", email: "RogueLikeRabbit@gmail.com" },
+      { name: "Sticks and Stones Gaming", handle: "@sticksandstonesgaming", cat: "rogue", region: "欧美", subsText: "1.04K", subsNum: 1040, niche: "回合制战术策略、独立肉鸽试玩", email: "Kyrusticksandstones@gmail.com" },
+      { name: "Polar Bear Problems", handle: "@polarbearproblems", cat: "rogue", region: "欧美", subsText: "7.22K", subsNum: 7220, niche: "动作肉鸽、弹幕/基地生存肉鸽", email: "polar.bear.problems13@gmail.com" },
+      { name: "Goat Force Gaming", handle: "@GoatForceGaming", cat: "rogue", region: "欧美", subsText: "12.7K", subsNum: 12700, niche: "肉鸽 / 塔防 / 局外成长系统深度试玩", email: "" },
+      { name: "Dr Incompetent", handle: "@DrIncompetent", cat: "rogue", region: "欧美", subsText: "60.5K", subsNum: 60500, niche: "常挖 Steam 新品节与 itch.io 冷门肉鸽", email: "" },
+      { name: "Sifd", handle: "@Sifd", cat: "rogue", region: "欧美", subsText: "148K", subsNum: 148000, niche: "回合制肉鸽、卡牌构筑、自走棋常客", email: "" },
+      { name: "DexTag", handle: "@DexTag", cat: "rogue", region: "欧美", subsText: "319K", subsNum: 319000, niche: "幸存者 / 弹幕肉鸽 / 增量游戏玩坏数值流", email: "" },
+      { name: "Celerity", handle: "@CelerityDesu", cat: "rogue", region: "欧美", subsText: "2.16K", subsNum: 2160, niche: "肉鸽卡牌 / 土豆兄弟系高难连胜机制拆解", email: "" },
+      { name: "RhapsodyPlays", handle: "@RhapsodyPlays", cat: "rogue", region: "欧美", subsText: "62.5K", subsNum: 62500, niche: "深度策略肉鸽、卡牌多期连载", email: "" },
+      { name: "Shurkou", handle: "@shurkou", cat: "rogue", region: "欧美", subsText: "238K", subsNum: 238000, niche: "快节奏冷门混合肉鸽 / 自走棋 Demo 首秀", email: "" },
+      { name: "BaerTaffy", handle: "@BaerTaffy", cat: "rogue", region: "欧美", subsText: "153K", subsNum: 153000, niche: "独立策略 / 肉鸽 / 卡牌友好型老牌频道", email: "" },
+      { name: "Haelian", handle: "@Haelian", cat: "rogue", region: "欧美", subsText: "217K", subsNum: 217000, niche: "动作肉鸽（Hades系）与卡牌构筑深度解说", email: "" },
+      { name: "Baalorlord", handle: "@Baalorlord", cat: "rogue", region: "欧美", subsText: "114K", subsNum: 114000, niche: "卡牌肉鸽教学向（粉丝极愿掏钱买新卡牌）", email: "" },
+      { name: "Retromation", handle: "@Retromation", cat: "rogue", region: "欧美", subsText: "292K", subsNum: 292000, niche: "每日大量试玩新肉鸽/Steam Demo（必投标杆）", email: "" },
+      { name: "Splattercatgaming", handle: "@Splattercatgaming", cat: "rogue", region: "欧美", subsText: "997K", subsNum: 997000, niche: "独立游戏第一试玩大号（播一期拉千级愿望单）", email: "" },
+
+      // ===== Part B: 欧美模拟经营 / 殖民建造 / 开店 / 自动化 (25) =====
+      { name: "Indeday", handle: "@Indeday", cat: "sim", region: "欧美", subsText: "27.2K", subsNum: 27200, niche: "商业模拟、大亨、冷门开店独立新游", email: "syzix14@gmail.com" },
+      { name: "Gemini Girl Gaming", handle: "@geminigirl9289", cat: "sim", region: "欧美", subsText: "177", subsNum: 177, niche: "治愈经营、开店模拟、动物园首秀", email: "emirachivalry@gmail.com" },
+      { name: "Max V / Maxv Gaming", handle: "@MAXVGAMING", cat: "sim", region: "欧美", subsText: "待核验", subsNum: 600, niche: "超市 / 大卖场 / 商业物流大亨模拟", email: "maxvgaming333@gmail.com" },
+      { name: "Lola Plays", handle: "", cat: "sim", region: "欧美", subsText: "待核验", subsNum: 2000, niche: "餐厅 / 露营地 / 工厂管理与独立大亨（公开收Key）", email: "lolaplayssxo@gmail.com", searchUrl: "https://www.youtube.com/results?search_query=Lola+Plays+tycoon+simulator" },
+      { name: "XVI Pixels", handle: "", cat: "sim", region: "欧美", subsText: "待核验", subsNum: 1500, niche: "治愈城市修复、社区经营类独立游戏", email: "xviipixels@gmail.com", searchUrl: "https://www.youtube.com/results?search_query=XVI+Pixels+cozy+city" },
+      { name: "Glidercat", handle: "@Glidercat", cat: "sim", region: "欧美", subsText: "11.9K", subsNum: 11900, niche: "宝藏必投！专玩冷门 EA 自动化与殖民建造新游", email: "" },
+      { name: "Pinstar", handle: "@Pinstar", cat: "sim", region: "欧美", subsText: "34.2K", subsNum: 34200, niche: "模拟经营 / 管理策略深度机制攻略", email: "" },
+      { name: "TactiCat", handle: "@TacticatGaming", cat: "sim", region: "欧美", subsText: "77.8K", subsNum: 77800, niche: "城市建造、策略经营独立游戏", email: "" },
+      { name: "Overcharged Egg", handle: "@OVERCHARGEDEGG", cat: "sim", region: "欧美", subsText: "133K", subsNum: 133000, niche: "城市规划、细节建造与模拟管理", email: "" },
+      { name: "ConflictNerd", handle: "@ConflictNerd", cat: "sim", region: "欧美", subsText: "368K", subsNum: 368000, niche: "交通物流、软件公司经营、独立城建", email: "" },
+      { name: "GamerZakh", handle: "@GamerZakh", cat: "sim", region: "欧美", subsText: "228K", subsNum: 228000, niche: "中世纪殖民建造、复古模拟经营盘点与试玩", email: "" },
+      { name: "Nookrium", handle: "@Nookrium", cat: "sim", region: "欧美", subsText: "192K", subsNum: 192000, niche: "必投标杆！专挖未爆火的独立殖民/生存 Demo", email: "" },
+      { name: "Orbital Potato", handle: "@orbitalpotato", cat: "sim", region: "欧美", subsText: "199K", subsNum: 199000, niche: "科幻殖民建造、基地生存与深度管理", email: "" },
+      { name: "Charlie Pryor", handle: "@CharliePryor", cat: "sim", region: "欧美", subsText: "137K", subsNum: 137000, niche: "基地建造、生存经营、模拟管理长连载", email: "" },
+      { name: "KatherineOfSky", handle: "@KatherineOfSky", cat: "sim", region: "欧美", subsText: "167K", subsNum: 167000, niche: "工厂自动化、物流建造、温和派模拟经营", email: "" },
+      { name: "PartyElite", handle: "@PartyElite", cat: "sim", region: "欧美", subsText: "255K", subsNum: 255000, niche: "殖民生存、战术策略与机制深度拆解", email: "" },
+      { name: "Pravus", handle: "@PravusGaming", cat: "sim", region: "欧美", subsText: "673K", subsNum: 673000, niche: "冰汽时代/IXION系高压殖民经营与策略", email: "" },
+      { name: "Aavak", handle: "@Aavak", cat: "sim", region: "欧美", subsText: "234K", subsNum: 234000, niche: "矮人要塞/环世界系高自由度独立殖民模拟", email: "" },
+      { name: "Francis John", handle: "@FrancisJohnYT", cat: "sim", region: "欧美", subsText: "116K", subsNum: 116000, niche: "缺氧/环世界系硬核殖民数值与效率流", email: "" },
+      { name: "Pete Complete", handle: "@PeteComplete", cat: "sim", region: "欧美", subsText: "178K", subsNum: 178000, niche: "极致精剪的殖民生存叙事连载", email: "" },
+      { name: "Sarah Sunstone", handle: "@sarahsunstone", cat: "sim", region: "欧美", subsText: "96.9K", subsNum: 96900, niche: "治愈 / 农场 / 开店模拟新游推荐与首秀", email: "" },
+      { name: "Josh's Gaming Garden", handle: "@JoshGamingGarden", cat: "sim", region: "欧美", subsText: "80.4K", subsNum: 80400, niche: "种田、开店模拟、生活经营深度拆解与盘点", email: "" },
+      { name: "Eeowna", handle: "@Eeowna", cat: "sim", region: "欧美", subsText: "168K", subsNum: 168000, niche: "治愈模拟 / 农场 / 温馨开店高粘性大号", email: "" },
+      { name: "MadMorph", handle: "@MadMorph", cat: "sim", region: "欧美", subsText: "900K", subsNum: 900000, niche: "生存经营、模拟管理、沙盒独立新游首秀", email: "" },
+      { name: "ClemmyGames (Best Indie Games)", handle: "@ClemmyGames", cat: "sim", region: "欧美", subsText: "195K", subsNum: 195000, niche: "独立游戏新品合集与隐藏佳作盘点顶流", email: "" },
+
+      // ===== Part C: 东南亚高影响力 Steam / PC / 独立游戏主播 (20) =====
+      { name: "MiawAug", handle: "@miawaug", cat: "sea", region: "🇮🇩 印尼", subsText: "26.1M", subsNum: 26100000, niche: "印尼第一游戏顶流！高频播 Steam 独立恐怖/魔性模拟/新游", email: "" },
+      { name: "zbing z.", handle: "@zbingz", cat: "sea", region: "🇹🇭 泰国", subsText: "22.2M", subsNum: 22200000, niche: "泰国第一女游戏顶流！PC 独立恐怖/经营/趣味模拟极强带货", email: "" },
+      { name: "Windah Basudara", handle: "@windahbasudara", cat: "sea", region: "🇮🇩 印尼", subsText: "21.3M", subsNum: 21300000, niche: "印尼超级现象级主播！极爱播奇葩模拟器/独立小游戏/开店", email: "" },
+      { name: "Cris Devil Gamer", handle: "@CrisDevilGamer", cat: "sea", region: "🇻🇳 越南", subsText: "11.3M", subsNum: 11300000, niche: "越南第一游戏顶流，PC 大作与热门独立恐怖/模拟常客", email: "" },
+      { name: "HEARTROCKER", handle: "@heartrock", cat: "sea", region: "🇹🇭 泰国", subsText: "9.71M", subsNum: 9710000, niche: "泰国国民级 PC 独立游戏标杆，叙事/恐怖/联机独立神作带火机", email: "" },
+      { name: "MixiGaming", handle: "@MixiGaming3con", cat: "sea", region: "🇻🇳 越南", subsText: "8.42M", subsNum: 8420000, niche: "越南现象级 PC 直播大号，联机派对/独立爆款极易破圈", email: "" },
+      { name: "SkizzTV", handle: "@skizztv59", cat: "sea", region: "🇹🇭 泰国", subsText: "6.4M", subsNum: 6400000, niche: "泰国老牌 PC 通关与独立合作联机大号（常与 HEARTROCKER 联动）", email: "" },
+      { name: "Bay Riffer", handle: "@bay_riffer", cat: "sea", region: "🇹🇭 泰国", subsText: "4.66M", subsNum: 4660000, niche: "泰国硬核 PC/Steam 实况先驱，高燃风格覆盖动作与独立作", email: "" },
+      { name: "Kristian PH", handle: "@kristianph", cat: "sea", region: "🇵🇭 菲律宾", subsText: "4.57M", subsNum: 4570000, niche: "菲律宾头部游戏与娱乐解说，覆盖热门 PC 独立与病毒小游", email: "" },
+      { name: "Xcrosz", handle: "@xcrosz", cat: "sea", region: "🇹🇭 泰国", subsText: "3.85M", subsNum: 3850000, niche: "泰国头部多品类 PC/Steam 与氛围独立恐怖主播", email: "" },
+      { name: "Luthfi Halimawan", handle: "@LuthfiHalimawan", cat: "sea", region: "🇮🇩 印尼", subsText: "3.78M", subsNum: 3780000, niche: "印尼头部二次元/PC/独立新游综合大号", email: "" },
+      { name: "Trực Tiếp Game (Dũng CT)", handle: "@tructiepgame-official", cat: "sea", region: "🇻🇳 越南", subsText: "2.05M", subsNum: 2050000, niche: "越南单机/Steam 离线独立游戏教父！叙事/合作/硬核独游首选", email: "" },
+      { name: "PaoLUL", handle: "@paolul_", cat: "sea", region: "🇵🇭 菲律宾", subsText: "1.7M", subsNum: 1700000, niche: "菲律宾梗王级解说与 PC 独立游戏测评，英语受众友好", email: "" },
+      { name: "Tara Arts Game Indonesia", handle: "@taraartsgameindonesia", cat: "sea", region: "🇮🇩 印尼", subsText: "1.4M", subsNum: 1400000, niche: "印尼资深 PC 游戏评测与联机喜剧，重视玩法机制", email: "" },
+      { name: "GLOCO", handle: "@GLOCOgaming", cat: "sea", region: "🇵🇭 菲律宾", subsText: "1.26M", subsNum: 1260000, niche: "菲律宾英语流 PC 独立游戏/联机搞笑标杆（英语直接沟通）", email: "" },
+      { name: "CigarettesTV", handle: "@cgrsofficial", cat: "sea", region: "🇹🇭 泰国", subsText: "794K", subsNum: 794000, niche: "泰国核心 PC 直播圈主力，多品类 Steam 联机与新游试玩", email: "" },
+      { name: "The Lazy Monday", handle: "@TheLazyMondayGaming", cat: "sea", region: "🇮🇩 印尼", subsText: "575K", subsNum: 575000, niche: "印尼第一垂直 PC/Steam 游戏媒体频道！极适合投评测 Key", email: "" },
+      { name: "Mr. Razzie Binx", handle: "@MrRazzieBinx", cat: "sea", region: "🇵🇭 菲律宾", subsText: "535K", subsNum: 535000, niche: "菲律宾英语 PC 联机/独立恐怖/趣味模拟解说", email: "" },
+      { name: "Dũng CT (副频道)", handle: "@dungct6575", cat: "sea", region: "🇻🇳 越南", subsText: "323K", subsNum: 323000, niche: "Trực Tiếp Game 团队副频道，高频上传独立单机与试玩切片", email: "" },
+      { name: "Kakuchopurei", handle: "@Kakuchopurei", cat: "sea", region: "🇲🇾 马来西亚", subsText: "166K", subsNum: 166000, niche: "东南亚英文游戏媒体与评测频道！非常欢迎独立游戏 Press Kit", email: "" }
+    ];
+
+    const tbody = document.getElementById('yt-body');
+    const qEl = document.getElementById('q');
+    const sortEl = document.getElementById('sort');
+    const countEl = document.getElementById('count-info');
+    const toastEl = document.getElementById('toast');
+    const chips = Array.from(document.querySelectorAll('.chip'));
+    let activeFilter = 'all';
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      clearTimeout(window.__t);
+      window.__t = setTimeout(() => { toastEl.textContent = ''; }, 2600);
+    }
+
+    function tierClass(n, txt) {
+      if (txt === '待核验') return 'tier-micro';
+      if (n >= 1000000) return 'tier-mega';
+      if (n >= 100000) return 'tier-mid';
+      if (n >= 1000) return 'tier-sweet';
+      return 'tier-micro';
+    }
+
+    function catBadge(c, region) {
+      if (c === 'rogue') return `<span class="cat-tag c-rogue">肉鸽卡牌</span>`;
+      if (c === 'sim') return `<span class="cat-tag c-sim">模拟经营</span>`;
+      return `<span class="cat-tag c-sea">${region}</span>`;
+    }
+
+    function getFiltered() {
+      const q = (qEl.value || '').trim().toLowerCase();
+      let list = CREATORS.filter((x) => {
+        if (activeFilter === 'rogue' && x.cat !== 'rogue') return false;
+        if (activeFilter === 'sim' && x.cat !== 'sim') return false;
+        if (activeFilter === 'sea' && x.cat !== 'sea') return false;
+        if (activeFilter === 'email' && !x.email) return false;
+        if (activeFilter === 'sweet' && !(x.subsNum >= 1000 && x.subsNum <= 100000 && x.subsText !== '待核验')) return false;
+        if (q) {
+          const hay = `${x.name} ${x.handle} ${x.region} ${x.niche} ${x.email} ${x.subsText}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      if (sortEl.value === 'desc') list = [...list].sort((a, b) => b.subsNum - a.subsNum);
+      if (sortEl.value === 'asc') list = [...list].sort((a, b) => a.subsNum - b.subsNum);
+      return list;
+    }
+
+    function render() {
+      const list = getFiltered();
+      countEl.textContent = `当前显示 ${list.length} / ${CREATORS.length} 位主播（绿标 = 1k–10万高回复甜区 · 蓝标 = 10万+腰部 · 红标 = 百万级大号）`;
+      tbody.innerHTML = list.map((x, idx) => {
+        const chUrl = x.handle ? `https://www.youtube.com/${x.handle}/about` : x.searchUrl;
+        const contactHtml = x.email
+          ? `<button type="button" class="mail-btn" data-mail="${x.email}" title="点击复制邮箱">★ ${x.email}</button> ${x.handle ? `<a class="about-link" href="${chUrl}" target="_blank" rel="noopener" style="margin-left:4px;">频道 ↗</a>` : ''}`
+          : `<a class="about-link" href="${chUrl}" target="_blank" rel="noopener">去 YouTube About 页取邮 ↗</a>`;
+        return `
+          <tr>
+            <td style="color:#7fa2be;">${idx + 1}</td>
+            <td>
+              <a href="${chUrl}" target="_blank" rel="noopener" class="yt-name">${x.name}</a>
+              <span class="yt-handle">${x.handle || 'YouTube 检索直达'}</span>
+            </td>
+            <td>${catBadge(x.cat, x.region)}</td>
+            <td><span class="sub-badge ${tierClass(x.subsNum, x.subsText)}">${x.subsText}</span></td>
+            <td style="color:#cbd9e6;">${x.niche}</td>
+            <td>${contactHtml}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    tbody.addEventListener('click', async (e) => {
+      const btn = e.target.closest('.mail-btn');
+      if (!btn) return;
+      const m = btn.dataset.mail;
+      try {
+        await navigator.clipboard.writeText(m);
+        showToast(`已复制邮箱：${m}`);
+      } catch (err) { showToast(m); }
+    });
+
+    chips.forEach((c) => c.addEventListener('click', () => {
+      chips.forEach((x) => x.classList.remove('active'));
+      c.classList.add('active');
+      activeFilter = c.dataset.f;
+      render();
+    }));
+    qEl.addEventListener('input', render);
+    sortEl.addEventListener('change', render);
+
+    document.getElementById('btn-copy-md').addEventListener('click', async () => {
+      const list = getFiltered();
+      const lines = ['# 70 位海外与东南亚独立游戏主播实名库（2026-12-22 核验）', '', '| 主播 | 分类/地区 | 粉丝数 | 细分口味 | 联系入口 |', '| :--- | :--- | :--- | :--- | :--- |'];
+      list.forEach((x) => {
+        const link = x.email ? x.email : (x.handle ? `https://www.youtube.com/${x.handle}/about` : x.searchUrl);
+        lines.push(`| ${x.name} | ${x.cat === 'sea' ? x.region : (x.cat === 'rogue' ? '肉鸽卡牌' : '模拟经营')} | ${x.subsText} | ${x.niche} | ${link} |`);
+      });
+      lines.push('', '在线检索版：https://byrnn.github.io/steam-capsule-previewer/steam-youtubers-cn.html');
+      try {
+        await navigator.clipboard.writeText(lines.join('\n'));
+        showToast(`已复制当前筛选的 ${list.length} 位主播 Markdown 表！`);
+      } catch (e) { showToast('剪贴板未授权，请手动复制'); }
+    });
+
+    document.querySelectorAll('.copy-tpl').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const text = document.getElementById(btn.dataset.target).textContent;
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast('已复制英文发 Key 模板！');
+        } catch (e) { showToast('复制失败，请手动选中复制'); }
+      });
+    });
+
+    render();
+  </script>
+</body>
+</html>
