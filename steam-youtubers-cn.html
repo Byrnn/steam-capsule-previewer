@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>70 位海外与东南亚 Steam 独立游戏主播实名库（含实时粉丝数 + 英文发 Key 模板）</title>
-  <meta name="description" content="面向独立游戏开发者的 70 位真实核验海外垂直 YouTuber 与东南亚高影响力游戏主播实名联络表：含 25 位欧美肉鸽卡牌主播、25 位模拟经营/殖民建造主播、20 位泰国/印尼/越南/菲律宾/马来大主播，标注 2026-12-22 实时粉丝数、公开邮箱、About 取邮直链与英文发 Key 模板。">
+  <title>90 位海外与东南亚 Steam 独立游戏主播实名库（含五国独游实测号 + 实时粉丝数）</title>
+  <meta name="description" content="面向独立游戏开发者的 90 位真实核验海外垂直 YouTuber 与东南亚（印尼/泰国/越南/菲律宾/马来）独立游戏实测主播与大号实名联络表：标注 2026-12-22 实时粉丝数、26 个公开直连邮箱、官方 About 取邮直链与英文发 Key 模板。">
   <link rel="canonical" href="https://byrnn.github.io/steam-capsule-previewer/steam-youtubers-cn.html">
   <link rel="stylesheet" href="styles.css">
   <style>
@@ -99,6 +99,7 @@
     .c-rogue { background: rgba(245, 158, 11, 0.16); color: #fcd34d; }
     .c-sim { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; }
     .c-sea { background: rgba(168, 85, 247, 0.18); color: #d8b4fe; }
+    .c-seaind { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.4); }
 
     .mail-btn {
       display: inline-flex; align-items: center; gap: 5px;
@@ -156,7 +157,7 @@
       </a>
       <nav class="nav-links" aria-label="主导航">
         <a href="steam-festivals-cn.html">2027 免费日历 (32)</a>
-        <a href="steam-youtubers-cn.html" class="active">海外&amp;东南亚主播库 (70)</a>
+        <a href="steam-youtubers-cn.html" class="active">海外&amp;东南亚主播库 (90)</a>
         <a href="./">胶囊图 184×69 检测</a>
         <a href="steam-revenue-calculator.html">愿望单净收入测算</a>
       </nav>
@@ -165,17 +166,18 @@
 
   <main class="container">
     <div class="top-bar">
-      <h1>70 位海外 &amp; 东南亚 Steam 独立游戏主播实名库</h1>
-      <div class="meta-pill">2026-12-22 实时拉取粉丝数 · 18 个公开直连邮箱 · 其余直通官方 About 页</div>
+      <h1>90 位海外 &amp; 东南亚 Steam 独立游戏主播实名库</h1>
+      <div class="meta-pill">2026-12-22 实时拉取粉丝数 · 26 个公开直连邮箱 · 含五国独游实测垂类号</div>
     </div>
 
     <div class="ctrl-bar">
-      <input id="q" class="ctrl-search" type="search" placeholder="搜主播名、品类、国家或邮箱（肉鸽 / 开店 / 泰国 / 印尼 / 越南 / 菲律宾 / 马来）…">
-      <button type="button" class="chip active" data-f="all">全部 (70)</button>
+      <input id="q" class="ctrl-search" type="search" placeholder="搜主播名、品类、国家或邮箱（肉鸽 / 开店 / 泰国 / 印尼 / 越南 / 菲律宾 / 马来 / Demo）…">
+      <button type="button" class="chip active" data-f="all">全部 (90)</button>
+      <button type="button" class="chip" data-f="sea-indie">🧪 东南亚独游实测 (22)</button>
+      <button type="button" class="chip" data-f="sea-mega">🔥 东南亚头部大号 (18)</button>
       <button type="button" class="chip" data-f="rogue">肉鸽卡牌 (25)</button>
       <button type="button" class="chip" data-f="sim">模拟经营 (25)</button>
-      <button type="button" class="chip" data-f="sea">🌏 东南亚热门 (20)</button>
-      <button type="button" class="chip" data-f="email">★ 有直连邮箱 (18)</button>
+      <button type="button" class="chip" data-f="email">★ 有直连邮箱 (26)</button>
       <button type="button" class="chip" data-f="sweet">🎯 1k–10万高回复甜区</button>
       <select id="sort" class="ctrl-select" aria-label="排序方式">
         <option value="default">默认分组排序</option>
@@ -338,27 +340,49 @@ Cheers,
       { name: "MadMorph", handle: "@MadMorph", cat: "sim", region: "欧美", subsText: "900K", subsNum: 900000, niche: "生存经营、模拟管理、沙盒独立新游首秀", email: "" },
       { name: "ClemmyGames (Best Indie Games)", handle: "@ClemmyGames", cat: "sim", region: "欧美", subsText: "195K", subsNum: 195000, niche: "独立游戏新品合集与隐藏佳作盘点顶流", email: "" },
 
-      // ===== Part C: 东南亚高影响力 Steam / PC / 独立游戏主播 (20) =====
-      { name: "MiawAug", handle: "@miawaug", cat: "sea", region: "🇮🇩 印尼", subsText: "26.1M", subsNum: 26100000, niche: "印尼第一游戏顶流！高频播 Steam 独立恐怖/魔性模拟/新游", email: "" },
-      { name: "zbing z.", handle: "@zbingz", cat: "sea", region: "🇹🇭 泰国", subsText: "22.2M", subsNum: 22200000, niche: "泰国第一女游戏顶流！PC 独立恐怖/经营/趣味模拟极强带货", email: "" },
-      { name: "Windah Basudara", handle: "@windahbasudara", cat: "sea", region: "🇮🇩 印尼", subsText: "21.3M", subsNum: 21300000, niche: "印尼超级现象级主播！极爱播奇葩模拟器/独立小游戏/开店", email: "" },
-      { name: "Cris Devil Gamer", handle: "@CrisDevilGamer", cat: "sea", region: "🇻🇳 越南", subsText: "11.3M", subsNum: 11300000, niche: "越南第一游戏顶流，PC 大作与热门独立恐怖/模拟常客", email: "" },
-      { name: "HEARTROCKER", handle: "@heartrock", cat: "sea", region: "🇹🇭 泰国", subsText: "9.71M", subsNum: 9710000, niche: "泰国国民级 PC 独立游戏标杆，叙事/恐怖/联机独立神作带火机", email: "" },
-      { name: "MixiGaming", handle: "@MixiGaming3con", cat: "sea", region: "🇻🇳 越南", subsText: "8.42M", subsNum: 8420000, niche: "越南现象级 PC 直播大号，联机派对/独立爆款极易破圈", email: "" },
-      { name: "SkizzTV", handle: "@skizztv59", cat: "sea", region: "🇹🇭 泰国", subsText: "6.4M", subsNum: 6400000, niche: "泰国老牌 PC 通关与独立合作联机大号（常与 HEARTROCKER 联动）", email: "" },
-      { name: "Bay Riffer", handle: "@bay_riffer", cat: "sea", region: "🇹🇭 泰国", subsText: "4.66M", subsNum: 4660000, niche: "泰国硬核 PC/Steam 实况先驱，高燃风格覆盖动作与独立作", email: "" },
-      { name: "Kristian PH", handle: "@kristianph", cat: "sea", region: "🇵🇭 菲律宾", subsText: "4.57M", subsNum: 4570000, niche: "菲律宾头部游戏与娱乐解说，覆盖热门 PC 独立与病毒小游", email: "" },
-      { name: "Xcrosz", handle: "@xcrosz", cat: "sea", region: "🇹🇭 泰国", subsText: "3.85M", subsNum: 3850000, niche: "泰国头部多品类 PC/Steam 与氛围独立恐怖主播", email: "" },
-      { name: "Luthfi Halimawan", handle: "@LuthfiHalimawan", cat: "sea", region: "🇮🇩 印尼", subsText: "3.78M", subsNum: 3780000, niche: "印尼头部二次元/PC/独立新游综合大号", email: "" },
-      { name: "Trực Tiếp Game (Dũng CT)", handle: "@tructiepgame-official", cat: "sea", region: "🇻🇳 越南", subsText: "2.05M", subsNum: 2050000, niche: "越南单机/Steam 离线独立游戏教父！叙事/合作/硬核独游首选", email: "" },
-      { name: "PaoLUL", handle: "@paolul_", cat: "sea", region: "🇵🇭 菲律宾", subsText: "1.7M", subsNum: 1700000, niche: "菲律宾梗王级解说与 PC 独立游戏测评，英语受众友好", email: "" },
-      { name: "Tara Arts Game Indonesia", handle: "@taraartsgameindonesia", cat: "sea", region: "🇮🇩 印尼", subsText: "1.4M", subsNum: 1400000, niche: "印尼资深 PC 游戏评测与联机喜剧，重视玩法机制", email: "" },
-      { name: "GLOCO", handle: "@GLOCOgaming", cat: "sea", region: "🇵🇭 菲律宾", subsText: "1.26M", subsNum: 1260000, niche: "菲律宾英语流 PC 独立游戏/联机搞笑标杆（英语直接沟通）", email: "" },
-      { name: "CigarettesTV", handle: "@cgrsofficial", cat: "sea", region: "🇹🇭 泰国", subsText: "794K", subsNum: 794000, niche: "泰国核心 PC 直播圈主力，多品类 Steam 联机与新游试玩", email: "" },
-      { name: "The Lazy Monday", handle: "@TheLazyMondayGaming", cat: "sea", region: "🇮🇩 印尼", subsText: "575K", subsNum: 575000, niche: "印尼第一垂直 PC/Steam 游戏媒体频道！极适合投评测 Key", email: "" },
-      { name: "Mr. Razzie Binx", handle: "@MrRazzieBinx", cat: "sea", region: "🇵🇭 菲律宾", subsText: "535K", subsNum: 535000, niche: "菲律宾英语 PC 联机/独立恐怖/趣味模拟解说", email: "" },
-      { name: "Dũng CT (副频道)", handle: "@dungct6575", cat: "sea", region: "🇻🇳 越南", subsText: "323K", subsNum: 323000, niche: "Trực Tiếp Game 团队副频道，高频上传独立单机与试玩切片", email: "" },
-      { name: "Kakuchopurei", handle: "@Kakuchopurei", cat: "sea", region: "🇲🇾 马来西亚", subsText: "166K", subsNum: 166000, niche: "东南亚英文游戏媒体与评测频道！非常欢迎独立游戏 Press Kit", email: "" }
+      // ===== Part C: 东南亚专测独立游戏 / Steam Demo 垂类主播与媒体 (22) =====
+      { name: "Phê Game", handle: "@daylaphegame", cat: "sea-indie", region: "🇻🇳 越南 · 独游评测", subsText: "835K", subsNum: 835000, niche: "越南第一深度游戏文化与 Steam 独立神作评测频道", email: "" },
+      { name: "PeenoisePlays", handle: "@PeenoisePlays", cat: "sea-indie", region: "🇵🇭 菲律宾 · 独游实测", subsText: "578K", subsNum: 578000, niche: "菲律宾超人气独立联机/搞笑模拟试玩团（英语沟通）", email: "PeenoiseRealm@gmail.com" },
+      { name: "The Lazy Monday", handle: "@TheLazyMondayGaming", cat: "sea-indie", region: "🇮🇩 印尼 · 独游媒体", subsText: "575K", subsNum: 575000, niche: "印尼第一垂直 PC/Steam 媒体！常设 Indie's Pass 独游推荐专栏", email: "thelazymonday@gmail.com" },
+      { name: "PaylStation", handle: "@PaylStation", cat: "sea-indie", region: "🇵🇭 菲律宾 · 独游实测", subsText: "472K", subsNum: 472000, niche: "菲律宾 Steam 独立游戏/恐怖/趣味模拟试玩频道", email: "paylstationph@gmail.com" },
+      { name: "SeaSonTH Studio", handle: "@SeaSonStudio", cat: "sea-indie", region: "🇹🇭 泰国 · 独游实测", subsText: "200K", subsNum: 200000, niche: "泰国中腰部 Steam 独立新游与试玩实况频道", email: "" },
+      { name: "Kakuchopurei", handle: "@Kakuchopurei", cat: "sea-indie", region: "🇲🇾 马来 · 独游媒体", subsText: "166K", subsNum: 166000, niche: "东南亚英文游戏媒体与独立评测频道，极欢迎独立 Press Kit", email: "" },
+      { name: "Người Già Chơi Game", handle: "@Nguoigiachoigamee", cat: "sea-indie", region: "🇻🇳 越南 · 独游实测", subsText: "129K", subsNum: 129000, niche: "越南高口碑单机与 Steam 独立游戏深度体验评测", email: "" },
+      { name: "The Kampung Nerd", handle: "@TheKampungNerd", cat: "sea-indie", region: "🇲🇾 马来 · 新品节实测", subsText: "75.4K", subsNum: 75400, niche: "马来王牌！专做 Steam 新品节独立游戏 Demo 批量试玩合集", email: "" },
+      { name: "WonTer", handle: "@wonterofficial", cat: "sea-indie", region: "🇹🇭 泰国 · 独游实测", subsText: "40.6K", subsNum: 40600, niche: "泰国 Steam 独立新游与试玩实况（高回复甜区）", email: "wonterofficial@gmail.com" },
+      { name: "Pinoygamer", handle: "@PinoyGamerTV", cat: "sea-indie", region: "🇵🇭 菲律宾 · 独游媒体", subsText: "22.5K", subsNum: 22500, niche: "菲律宾核心玩家媒体，高频推 Steam 独立游戏与试玩（英语）", email: "" },
+      { name: "NguyeZ Gaming", handle: "@NcnzIT", cat: "sea-indie", region: "🇻🇳 越南 · 新品节实测", subsText: "14.9K", subsNum: 14900, niche: "越南专追 Steam 新品节 Demo 与每周独立新游盘点！（极精准）", email: "ncn1992vn@gmail.com" },
+      { name: "Gamedev Greedable", handle: "@Greedable", cat: "sea-indie", region: "🇹🇭 泰国 · 独游实测", subsText: "11.5K", subsNum: 11500, niche: "泰国独立游戏开发与试玩拆解频道（高回复甜区）", email: "" },
+      { name: "The Struggler", handle: "@TheStrugglerr", cat: "sea-indie", region: "🇲🇾 马来 · 独游实测", subsText: "7.73K", subsNum: 7730, niche: "马来/英语流 Steam 独立游戏试玩实况（高回复甜区）", email: "the098struggler@gmail.com" },
+      { name: "ENDIPLAY", handle: "@PlayWithEndi", cat: "sea-indie", region: "🇮🇩 印尼 · 独游实测", subsText: "7.29K", subsNum: 7290, niche: "印尼语独立游戏 & Steam Demo 试玩实况（高回复甜区）", email: "" },
+      { name: "IndieLab", handle: "@IndieGameLab", cat: "sea-indie", region: "🇻🇳 越南 · 独游社区", subsText: "6.26K", subsNum: 6260, niche: "越南独立游戏社区与 Steam Viet Indie Week 联动频道", email: "" },
+      { name: "Taelyz Gaming", handle: "@TaelyzGaming", cat: "sea-indie", region: "🇹🇭 泰国 · Demo实测", subsText: "5.09K", subsNum: 5090, niche: "泰国专测 Steam 独立游戏 Demo 与新作评测（高回复甜区）", email: "taelyzgaming@gmail.com" },
+      { name: "MREVILA55", handle: "@MREVILA55", cat: "sea-indie", region: "🇲🇾 马来 · Demo实测", subsText: "2.98K", subsNum: 2980, niche: "马来/东南亚独立游戏与 Steam Demo 试玩实况（高回复甜区）", email: "mrevila55business@gmail.com" },
+      { name: "SleepyMortal", handle: "@SleepyMortal", cat: "sea-indie", region: "🇮🇩 印尼 · Demo实测", subsText: "1.1K", subsNum: 1100, niche: "印尼语独立游戏首印象与 Steam 试玩评测（高回复甜区）", email: "" },
+      { name: "PinoyGamer Podcast", handle: "@PinoyGamerPodcast", cat: "sea-indie", region: "🇵🇭 菲律宾 · 独游播客", subsText: "953", subsNum: 953, niche: "菲律宾独立游戏与玩家播客，极欢迎小团队投稿自荐", email: "" },
+      { name: "LoMo", handle: "@lojmojgaming", cat: "sea-indie", region: "🇻🇳 越南 · Demo实测", subsText: "414", subsNum: 414, niche: "越南小众 Steam 独立游戏与 Demo 实况小号（极易回信）", email: "" },
+      { name: "Game Chơi Wave", handle: "@wave7447", cat: "sea-indie", region: "🇻🇳 越南 · Demo实测", subsText: "355", subsNum: 355, niche: "越南 Steam 独立游戏体验与 Demo 试玩小号", email: "" },
+      { name: "BranPlaysGames", handle: "@branplaysgames", cat: "sea-indie", region: "🇵🇭 菲律宾 · Demo实测", subsText: "344", subsNum: 344, niche: "菲律宾 Steam 独立游戏 Demo 实况小号（英语）", email: "" },
+
+      // ===== Part D: 东南亚高影响力 Steam / PC 头部大主播 (17) =====
+      { name: "MiawAug", handle: "@miawaug", cat: "sea-mega", region: "🇮🇩 印尼 · 顶流", subsText: "26.1M", subsNum: 26100000, niche: "印尼第一游戏顶流！高频播 Steam 独立恐怖/魔性模拟/新游", email: "" },
+      { name: "zbing z.", handle: "@zbingz", cat: "sea-mega", region: "🇹🇭 泰国 · 顶流", subsText: "22.2M", subsNum: 22200000, niche: "泰国第一女游戏顶流！PC 独立恐怖/经营/趣味模拟极强带货", email: "" },
+      { name: "Windah Basudara", handle: "@windahbasudara", cat: "sea-mega", region: "🇮🇩 印尼 · 顶流", subsText: "21.3M", subsNum: 21300000, niche: "印尼超级现象级主播！极爱播奇葩模拟器/独立小游戏/开店", email: "" },
+      { name: "Cris Devil Gamer", handle: "@CrisDevilGamer", cat: "sea-mega", region: "🇻🇳 越南 · 顶流", subsText: "11.3M", subsNum: 11300000, niche: "越南第一游戏顶流，PC 大作与热门独立恐怖/模拟常客", email: "" },
+      { name: "HEARTROCKER", handle: "@heartrock", cat: "sea-mega", region: "🇹🇭 泰国 · 顶流", subsText: "9.71M", subsNum: 9710000, niche: "泰国国民级 PC 独立游戏标杆，叙事/恐怖/联机独立神作带火机", email: "" },
+      { name: "MixiGaming", handle: "@MixiGaming3con", cat: "sea-mega", region: "🇻🇳 越南 · 顶流", subsText: "8.42M", subsNum: 8420000, niche: "越南现象级 PC 直播大号，联机派对/独立爆款极易破圈", email: "" },
+      { name: "SkizzTV", handle: "@skizztv59", cat: "sea-mega", region: "🇹🇭 泰国 · 头部", subsText: "6.4M", subsNum: 6400000, niche: "泰国老牌 PC 通关与独立合作联机大号（常与 HEARTROCKER 联动）", email: "" },
+      { name: "Bay Riffer", handle: "@bay_riffer", cat: "sea-mega", region: "🇹🇭 泰国 · 头部", subsText: "4.66M", subsNum: 4660000, niche: "泰国硬核 PC/Steam 实况先驱，高燃风格覆盖动作与独立作", email: "" },
+      { name: "Kristian PH", handle: "@kristianph", cat: "sea-mega", region: "🇵🇭 菲律宾 · 头部", subsText: "4.57M", subsNum: 4570000, niche: "菲律宾头部游戏与娱乐解说，覆盖热门 PC 独立与病毒小游", email: "" },
+      { name: "Xcrosz", handle: "@xcrosz", cat: "sea-mega", region: "🇹🇭 泰国 · 头部", subsText: "3.85M", subsNum: 3850000, niche: "泰国头部多品类 PC/Steam 与氛围独立恐怖主播", email: "" },
+      { name: "Luthfi Halimawan", handle: "@LuthfiHalimawan", cat: "sea-mega", region: "🇮🇩 印尼 · 头部", subsText: "3.78M", subsNum: 3780000, niche: "印尼头部二次元/PC/独立新游综合大号", email: "" },
+      { name: "Trực Tiếp Game (Dũng CT)", handle: "@tructiepgame-official", cat: "sea-mega", region: "🇻🇳 越南 · 头部", subsText: "2.05M", subsNum: 2050000, niche: "越南单机/Steam 离线独立游戏教父！叙事/合作/硬核独游首选", email: "" },
+      { name: "PaoLUL", handle: "@paolul_", cat: "sea-mega", region: "🇵🇭 菲律宾 · 头部", subsText: "1.7M", subsNum: 1700000, niche: "菲律宾梗王级解说与 PC 独立游戏测评，英语受众友好", email: "" },
+      { name: "Tara Arts Game Indonesia", handle: "@taraartsgameindonesia", cat: "sea-mega", region: "🇮🇩 印尼 · 头部", subsText: "1.4M", subsNum: 1400000, niche: "印尼资深 PC 游戏评测与联机喜剧，重视玩法机制", email: "" },
+      { name: "GLOCO", handle: "@GLOCOgaming", cat: "sea-mega", region: "🇵🇭 菲律宾 · 头部", subsText: "1.26M", subsNum: 1260000, niche: "菲律宾英语流 PC 独立游戏/联机搞笑标杆（英语直接沟通）", email: "" },
+      { name: "CigarettesTV", handle: "@cgrsofficial", cat: "sea-mega", region: "🇹🇭 泰国 · 中大号", subsText: "794K", subsNum: 794000, niche: "泰国核心 PC 直播圈主力，多品类 Steam 联机与新游试玩", email: "" },
+      { name: "Mr. Razzie Binx", handle: "@MrRazzieBinx", cat: "sea-mega", region: "🇵🇭 菲律宾 · 中大号", subsText: "535K", subsNum: 535000, niche: "菲律宾英语 PC 联机/独立恐怖/趣味模拟解说", email: "" },
+      { name: "Dũng CT (副频道)", handle: "@dungct6575", cat: "sea-mega", region: "🇻🇳 越南 · 中号", subsText: "323K", subsNum: 323000, niche: "Trực Tiếp Game 团队副频道，高频上传独立单机与试玩切片", email: "" }
     ];
 
     const tbody = document.getElementById('yt-body');
@@ -386,6 +410,7 @@ Cheers,
     function catBadge(c, region) {
       if (c === 'rogue') return `<span class="cat-tag c-rogue">肉鸽卡牌</span>`;
       if (c === 'sim') return `<span class="cat-tag c-sim">模拟经营</span>`;
+      if (c === 'sea-indie') return `<span class="cat-tag c-seaind">${region}</span>`;
       return `<span class="cat-tag c-sea">${region}</span>`;
     }
 
@@ -394,7 +419,8 @@ Cheers,
       let list = CREATORS.filter((x) => {
         if (activeFilter === 'rogue' && x.cat !== 'rogue') return false;
         if (activeFilter === 'sim' && x.cat !== 'sim') return false;
-        if (activeFilter === 'sea' && x.cat !== 'sea') return false;
+        if (activeFilter === 'sea-indie' && x.cat !== 'sea-indie') return false;
+        if (activeFilter === 'sea-mega' && x.cat !== 'sea-mega') return false;
         if (activeFilter === 'email' && !x.email) return false;
         if (activeFilter === 'sweet' && !(x.subsNum >= 1000 && x.subsNum <= 100000 && x.subsText !== '待核验')) return false;
         if (q) {
@@ -453,10 +479,11 @@ Cheers,
 
     document.getElementById('btn-copy-md').addEventListener('click', async () => {
       const list = getFiltered();
-      const lines = ['# 70 位海外与东南亚独立游戏主播实名库（2026-12-22 核验）', '', '| 主播 | 分类/地区 | 粉丝数 | 细分口味 | 联系入口 |', '| :--- | :--- | :--- | :--- | :--- |'];
+      const lines = ['# 90 位海外与东南亚独立游戏主播实名库（2026-12-22 核验）', '', '| 主播 | 分类/地区 | 粉丝数 | 细分口味 | 联系入口 |', '| :--- | :--- | :--- | :--- | :--- |'];
       list.forEach((x) => {
         const link = x.email ? x.email : (x.handle ? `https://www.youtube.com/${x.handle}/about` : x.searchUrl);
-        lines.push(`| ${x.name} | ${x.cat === 'sea' ? x.region : (x.cat === 'rogue' ? '肉鸽卡牌' : '模拟经营')} | ${x.subsText} | ${x.niche} | ${link} |`);
+        const catTxt = (x.cat === 'sea-indie' || x.cat === 'sea-mega') ? x.region : (x.cat === 'rogue' ? '肉鸽卡牌' : '模拟经营');
+        lines.push(`| ${x.name} | ${catTxt} | ${x.subsText} | ${x.niche} | ${link} |`);
       });
       lines.push('', '在线检索版：https://byrnn.github.io/steam-capsule-previewer/steam-youtubers-cn.html');
       try {
