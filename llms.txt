@@ -1,0 +1,11 @@
+# Steam Capsule Previewer & 2026 Resizer
+
+> Free 100% browser-based Steamworks capsule previewer, 2026 high-DPI resizer (all 6 core sizes + 1-click ZIP), and Steam Wishlist-to-Net-Revenue calculator for indie game developers.
+
+## Core Tools
+- [Steam Capsule Previewer & 2026 Resizer](https://byrnn.github.io/steam-capsule-previewer/): Upload key art locally (never leaves your browser), test legibility in a realistic Steam dark-mode search feed at 462x174, 184x69, and 120x45, and export all 6 high-DPI Steamworks 2026 capsule sizes as PNG or ZIP.
+- [Steam Wishlist to Net Revenue Calculator 2026](https://byrnn.github.io/steam-capsule-previewer/steam-revenue-calculator.html): Estimate real take-home bank payout from launch wishlists after regional pricing, launch discounts, VAT/sales tax, refunds, and Valve's 30% revenue cut.
+- [Steam Capsule Sizes 2026 Cheat Sheet](https://byrnn.github.io/steam-capsule-previewer/steam-capsule-sizes-2026.html): Exact 2026 Steamworks 2x capsule dimensions, safe zones, and CTR readability rules.
+
+## Paid 24-Hour Service
+- 24-Hour Pro Steam Capsule Polish + 10-Point Store Page CTR Audit ($19 Early Bird / $29 standard). Contact: 3141752050@qq.com.

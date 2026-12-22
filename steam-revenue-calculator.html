@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Steam Wishlist to Net Revenue Calculator 2026 — Real Payout After VAT, Refunds &amp; Valve 30%</title>
+  <meta name="description" content="Free 2026 Steam Wishlist to Net Revenue Calculator. Model your true take-home bank payout after regional pricing (~20%), launch discount, VAT/sales tax, refunds (~10%), and Valve's 30% revenue split.">
+  <link rel="canonical" href="https://byrnn.github.io/steam-capsule-previewer/steam-revenue-calculator.html">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./">
+        <span>Steam Capsule Previewer</span>
+        <span class="brand-badge">2026 2x</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="./">Capsule Previewer</a>
+        <a href="steam-revenue-calculator.html" class="active">Steam Net Revenue Calculator</a>
+        <a href="steam-capsule-sizes-2026.html">2026 Sizes Cheat Sheet</a>
+        <a href="about.html">About</a>
+        <a href="./#pro-audit" class="nav-cta">24h CTR Audit ($19)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Steam Wishlist to Net Revenue Calculator (2026 Gross-to-Net)</h1>
+      <p class="hero-sub">Stop multiplying wishlists by sticker price and expecting 70%. After regional pricing, launch discounts, VAT/sales tax, refunds, and Valve's 30% cut, most indie developers net <strong>40%–45%</strong> of naive gross math. Simulate your exact payout below.</p>
+    </section>
+
+    <section class="calc-grid">
+      <div class="panel">
+        <h2>Launch Assumptions</h2>
+        <div class="control-group">
+          <label for="c-wishlists"><span>Launch Wishlists</span><span id="o-wishlists">10,000</span></label>
+          <input id="c-wishlists" type="number" min="100" step="500" value="10000">
+        </div>
+        <div class="control-group">
+          <label for="c-price"><span>Base US Sticker Price ($)</span></label>
+          <input id="c-price" type="number" min="1" step="0.5" value="14.99">
+        </div>
+        <div class="control-group">
+          <label for="c-w1conv"><span>Week-1 Wishlist Conversion (%)</span><span id="o-w1conv">15%</span></label>
+          <input id="c-w1conv" type="range" min="3" max="50" value="15">
+        </div>
+        <div class="control-group">
+          <label for="c-y1mult"><span>Year-1 Multiplier (vs Week-1 Sales)</span><span id="o-y1mult">3.0x</span></label>
+          <input id="c-y1mult" type="range" min="1.2" max="6" step="0.1" value="3.0">
+        </div>
+        <div class="control-group">
+          <label for="c-discount"><span>Launch Discount (%)</span><span id="o-discount">15%</span></label>
+          <input id="c-discount" type="range" min="0" max="40" value="15">
+        </div>
+        <div class="control-group">
+          <label for="c-regional"><span>Regional Pricing Reduction (%)</span><span id="o-regional">20%</span></label>
+          <input id="c-regional" type="range" min="0" max="35" value="20">
+        </div>
+        <div class="control-group">
+          <label for="c-vat"><span>Average VAT / Sales Tax (%)</span><span id="o-vat">10%</span></label>
+          <input id="c-vat" type="range" min="0" max="20" value="10">
+        </div>
+        <div class="control-group">
+          <label for="c-refund"><span>Refund Rate (%)</span><span id="o-refund">10%</span></label>
+          <input id="c-refund" type="range" min="2" max="25" value="10">
+        </div>
+        <div class="control-group">
+          <label for="c-budget"><span>Your Dev &amp; Marketing Budget ($)</span></label>
+          <input id="c-budget" type="number" min="0" step="1000" value="20000">
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Estimated Take-Home Bank Payout</h2>
+        <div class="metric-cards">
+          <div class="metric-card">
+            <div class="metric-label">Week-1 Net Payout</div>
+            <div class="metric-val" id="res-w1-net">$0</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Year-1 Net Payout</div>
+            <div class="metric-val highlight" id="res-y1-net">$0</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Effective Net per Copy</div>
+            <div class="metric-val" id="res-per-copy">$0.00</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Copies Needed to Break Even</div>
+            <div class="metric-val" id="res-breakeven">0</div>
+          </div>
+        </div>
+
+        <table class="spec-table">
+          <thead>
+            <tr><th>Waterfall Line (Year-1 Estimate)</th><th>Amount</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Estimated Year-1 Units Sold</td><td id="wf-units">0</td></tr>
+            <tr><td>Naive Sticker Gross (Units × Base Price)</td><td id="wf-naive">$0</td></tr>
+            <tr><td>After Launch Discount &amp; Regional Pricing</td><td id="wf-regional">$0</td></tr>
+            <tr><td>Minus VAT / Sales Tax (Deducted Before Valve Cut)</td><td id="wf-vat">-$0</td></tr>
+            <tr><td>Minus Steam Refunds</td><td id="wf-refund">-$0</td></tr>
+            <tr><td>Minus Valve Revenue Share (30% / Tiered)</td><td id="wf-valve">-$0</td></tr>
+            <tr><td><strong>Estimated Net Bank Payout (Before Income Tax)</strong></td><td><strong id="wf-net" style="color:#a4d007;">$0</strong></td></tr>
+          </tbody>
+        </table>
+
+        <p style="font-size:0.84rem; color:#9bb1c5; margin-top:12px;">
+          Want to raise your Week-1 wishlists without spending on ads? Start by fixing your store click-through rate with our <a href="./">Free Steam Capsule Previewer</a> or book a <a href="./#pro-audit">$19 24h Capsule Polish &amp; CTR Audit</a>.
+        </p>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <h2>How Steam Gross-to-Net Revenue Math Works in 2026</h2>
+      <p>Many first-time indie teams budget around a flat 70% share of their US sticker price. In practice, four deductions stack before money arrives in your bank account:</p>
+      <ul>
+        <li><strong>Regional Pricing (~15%–25% reduction):</strong> Players in LATAM, Eastern Europe, and Asia pay localized prices below your US base price.</li>
+        <li><strong>VAT &amp; Sales Tax (~5%–15%):</strong> In VAT-inclusive regions such as the EU and UK, tax is stripped out before Valve calculates its revenue split.</li>
+        <li><strong>Refunds (~9%–12% median):</strong> Steam's 14-day / 2-hour refund window creates a predictable deduction from adjusted gross sales.</li>
+        <li><strong>Valve's Revenue Share (30%):</strong> Applied to net receipts after tax and refunds (drops to 25% above $10M gross and 20% above $50M gross).</li>
+      </ul>
+      <p><em>Disclaimer: Industry conversion medians (typically 10%–20% Week-1 wishlist conversion) vary drastically by genre, demo quality, and capsule CTR. Use this calculator for budgeting scenarios, not guaranteed projections.</em></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 Steam Capsule Previewer · Independent utility for indie game developers.</div>
+      <div class="footer-links">
+        <a href="./">Capsule Previewer</a>
+        <a href="steam-revenue-calculator.html">Revenue Calculator</a>
+        <a href="steam-capsule-sizes-2026.html">2026 Sizes Guide</a>
+        <a href="about.html">About &amp; Contact</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const $ = (id) => document.getElementById(id);
+      const fmtMoney = (n) => "$" + Math.round(n).toLocaleString("en-US");
+
+      function calc() {
+        const wishlists = Math.max(0, Number($("c-wishlists").value) || 0);
+        const price = Math.max(0, Number($("c-price").value) || 0);
+        const w1Conv = (Number($("c-w1conv").value) || 0) / 100;
+        const y1Mult = Number($("c-y1mult").value) || 1;
+        const discount = (Number($("c-discount").value) || 0) / 100;
+        const regional = (Number($("c-regional").value) || 0) / 100;
+        const vat = (Number($("c-vat").value) || 0) / 100;
+        const refund = (Number($("c-refund").value) || 0) / 100;
+        const budget = Math.max(0, Number($("c-budget").value) || 0);
+
+        $("o-wishlists").textContent = wishlists.toLocaleString("en-US");
+        $("o-w1conv").textContent = Math.round(w1Conv * 100) + "%";
+        $("o-y1mult").textContent = y1Mult.toFixed(1) + "x";
+        $("o-discount").textContent = Math.round(discount * 100) + "%";
+        $("o-regional").textContent = Math.round(regional * 100) + "%";
+        $("o-vat").textContent = Math.round(vat * 100) + "%";
+        $("o-refund").textContent = Math.round(refund * 100) + "%";
+
+        const w1Units = wishlists * w1Conv;
+        const y1Units = w1Units * y1Mult;
+
+        function computeNet(units) {
+          const naive = units * price;
+          const afterReg = naive * (1 - discount) * (1 - regional);
+          const vatAmt = afterReg * vat;
+          const postVat = afterReg - vatAmt;
+          const refundAmt = postVat * refund;
+          const adjustedGross = postVat - refundAmt;
+          let valveCut = 0;
+          if (adjustedGross <= 10000000) {
+            valveCut = adjustedGross * 0.30;
+          } else if (adjustedGross <= 50000000) {
+            valveCut = 10000000 * 0.30 + (adjustedGross - 10000000) * 0.25;
+          } else {
+            valveCut = 10000000 * 0.30 + 40000000 * 0.25 + (adjustedGross - 50000000) * 0.20;
+          }
+          const net = adjustedGross - valveCut;
+          return { naive, afterReg, vatAmt, refundAmt, valveCut, net };
+        }
+
+        const w1 = computeNet(w1Units);
+        const y1 = computeNet(y1Units);
+        const netPerCopy = y1Units > 0 ? (y1.net / y1Units) : 0;
+        const breakeven = netPerCopy > 0 ? Math.ceil(budget / netPerCopy) : 0;
+
+        $("res-w1-net").textContent = fmtMoney(w1.net);
+        $("res-y1-net").textContent = fmtMoney(y1.net);
+        $("res-per-copy").textContent = "$" + netPerCopy.toFixed(2);
+        $("res-breakeven").textContent = breakeven.toLocaleString("en-US");
+
+        $("wf-units").textContent = Math.round(y1Units).toLocaleString("en-US");
+        $("wf-naive").textContent = fmtMoney(y1.naive);
+        $("wf-regional").textContent = fmtMoney(y1.afterReg);
+        $("wf-vat").textContent = "-" + fmtMoney(y1.vatAmt);
+        $("wf-refund").textContent = "-" + fmtMoney(y1.refundAmt);
+        $("wf-valve").textContent = "-" + fmtMoney(y1.valveCut);
+        $("wf-net").textContent = fmtMoney(y1.net);
+      }
+
+      document.querySelectorAll("input").forEach((inp) => inp.addEventListener("input", calc));
+      calc();
+    })();
+  </script>
+</body>
+</html>

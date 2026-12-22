@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://byrnn.github.io/steam-capsule-previewer/sitemap.xml

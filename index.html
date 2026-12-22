@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Steam Capsule Previewer &amp; 2026 Resizer — Free Local PNG &amp; ZIP Exporter</title>
+  <meta name="description" content="Free 100% browser-based Steam Capsule Previewer and 2026 2x High-DPI Resizer. Preview your indie game key art in a realistic Steam search feed (184x69 &amp; 120x45) and export all 6 Steamworks capsule sizes as PNG or ZIP with zero upload.">
+  <link rel="canonical" href="https://byrnn.github.io/steam-capsule-previewer/">
+  <meta property="og:title" content="Steam Capsule Previewer &amp; 2026 Resizer (Zero Upload)">
+  <meta property="og:description" content="Test your Steam capsule readability at 184x69 in a live Steam search feed and batch-export all 6 official 2026 Steamworks capsule sizes locally.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://byrnn.github.io/steam-capsule-previewer/">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Steam Capsule Previewer & 2026 Resizer",
+    "url": "https://byrnn.github.io/steam-capsule-previewer/",
+    "applicationCategory": "DesignApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Free client-side Steam capsule tester and 2026 high-DPI resizer for indie game developers."
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./">
+        <span>Steam Capsule Previewer</span>
+        <span class="brand-badge">2026 2x</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="./" class="active">Capsule Previewer</a>
+        <a href="steam-revenue-calculator.html">Steam Net Revenue Calculator</a>
+        <a href="steam-capsule-sizes-2026.html">2026 Sizes Cheat Sheet</a>
+        <a href="about.html">About</a>
+        <a href="#pro-audit" class="nav-cta">24h CTR Audit ($19)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Steam Capsule Previewer &amp; 2026 High-DPI Resizer</h1>
+      <p class="hero-sub">Drop your key art once to preview how your game stands out inside a realistic dark-mode Steam search feed (including tiny <strong>184×69</strong> and <strong>120×45</strong> thumbnails) and export all 6 official 2026 Steamworks capsule sizes in one ZIP.</p>
+      <div class="trust-pills">
+        <span class="pill">100% Browser-Side (Zero Server Upload)</span>
+        <span class="pill">No Sign-Up Required</span>
+        <span class="pill">2026 Steamworks 2x Dimensions</span>
+        <span class="pill">1-Click Full-Res ZIP Export</span>
+      </div>
+    </section>
+
+    <section class="tool-grid" aria-label="Interactive Steam Capsule Previewer">
+      <div class="panel">
+        <h2>1. Upload Key Art &amp; Controls</h2>
+        <div id="bg-dropzone" class="dropzone" role="button" tabindex="0" aria-label="Upload key art image">
+          <strong>Drop Key Art Here or Click to Browse</strong>
+          <span>PNG, JPG, or WebP (Recommended: 1920×1080 or larger)</span>
+          <input id="bg-file" type="file" accept="image/*" hidden>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" id="btn-demo" class="btn-secondary">Load Demo Art</button>
+          <button type="button" id="btn-upload-logo" class="btn-secondary">+ Optional PNG Logo</button>
+          <input id="logo-file" type="file" accept="image/*" hidden>
+        </div>
+
+        <div class="control-group">
+          <label for="focal-x"><span>Focal Point X</span><span id="val-focal-x">50%</span></label>
+          <input id="focal-x" type="range" min="0" max="100" value="50">
+        </div>
+        <div class="control-group">
+          <label for="focal-y"><span>Focal Point Y</span><span id="val-focal-y">50%</span></label>
+          <input id="focal-y" type="range" min="0" max="100" value="50">
+        </div>
+        <div class="control-group">
+          <label for="zoom-level"><span>Art Zoom</span><span id="val-zoom">100%</span></label>
+          <input id="zoom-level" type="range" min="100" max="200" value="100">
+        </div>
+
+        <div id="logo-controls" style="display:none; margin-top:12px; padding-top:10px; border-top:1px solid #2a475e;">
+          <div class="control-group">
+            <label for="logo-scale"><span>Logo Width</span><span id="val-logo-scale">52%</span></label>
+            <input id="logo-scale" type="range" min="15" max="90" value="52">
+          </div>
+          <div class="control-group">
+            <label for="logo-x"><span>Logo Position X</span><span id="val-logo-x">50%</span></label>
+            <input id="logo-x" type="range" min="0" max="100" value="50">
+          </div>
+          <div class="control-group">
+            <label for="logo-y"><span>Logo Position Y</span><span id="val-logo-y">50%</span></label>
+            <input id="logo-y" type="range" min="0" max="100" value="50">
+          </div>
+          <div class="btn-row">
+            <button type="button" id="btn-clear-logo" class="btn-secondary">Remove Logo</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label for="game-title"><span>Store Listing Title</span></label>
+          <input id="game-title" type="text" value="STARFORGE DRIFTER">
+        </div>
+        <div class="control-group">
+          <label for="game-tags"><span>Top Tags</span></label>
+          <input id="game-tags" type="text" value="Roguelike, Action RPG, Indie, Singleplayer">
+        </div>
+        <div class="control-group two-col">
+          <div>
+            <label for="game-price"><span>Price</span></label>
+            <input id="game-price" type="text" value="$14.99">
+          </div>
+          <div>
+            <label for="game-discount"><span>Discount</span></label>
+            <input id="game-discount" type="text" value="-20%">
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label style="justify-content:flex-start; gap:8px; cursor:pointer;">
+            <input id="toggle-safe" type="checkbox">
+            <span>Show Title Safe-Zone Overlay</span>
+          </label>
+        </div>
+
+        <div class="diag-box" aria-live="polite">
+          <div class="diag-row"><span>Source Resolution</span><span id="diag-source">—</span></div>
+          <div class="diag-row"><span>Thumbnail Contrast</span><span id="diag-contrast">—</span></div>
+          <div class="diag-row"><span>Steam Dark-UI Pop</span><span id="diag-darkness">—</span></div>
+        </div>
+
+        <div class="btn-row" style="margin-top:14px;">
+          <button type="button" id="btn-download-zip" class="btn-green" style="width:100%;">Download All 6 Capsules (.ZIP)</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="steam-feed">
+          <div class="steam-feed-header">
+            <h3>2. Live Steam Search Feed Readability Test (Real Dark #1b2838 Context)</h3>
+            <span style="font-size:0.78rem; color:#9bb1c5;">Can you read your title in 0.5 seconds?</span>
+          </div>
+
+          <div class="steam-row">
+            <div class="steam-thumb-wrap"><canvas id="neighbor-1"></canvas></div>
+            <div>
+              <div class="steam-meta-title">Hollow Rift: Ascended</div>
+              <div class="steam-meta-tags">Action Roguelike, Dark Fantasy, Controller</div>
+            </div>
+            <div class="steam-price"><span class="discount-tag">-25%</span><span>$14.99</span></div>
+          </div>
+
+          <div class="steam-row your-game">
+            <div class="steam-thumb-wrap"><canvas id="feed-your-canvas"></canvas></div>
+            <div>
+              <div class="steam-meta-title" id="feed-your-title">STARFORGE DRIFTER</div>
+              <div class="steam-meta-tags" id="feed-your-tags">Roguelike, Action RPG, Indie, Singleplayer</div>
+            </div>
+            <div class="steam-price">
+              <span class="discount-tag" id="feed-your-discount">-20%</span>
+              <span id="feed-your-price">$14.99</span>
+            </div>
+          </div>
+
+          <div class="steam-row">
+            <div class="steam-thumb-wrap"><canvas id="neighbor-2"></canvas></div>
+            <div>
+              <div class="steam-meta-title">Dungeon Craft Tactics</div>
+              <div class="steam-meta-tags">Co-op Survival, Strategy, Base Building</div>
+            </div>
+            <div class="steam-price"><span>$19.99</span></div>
+          </div>
+
+          <div class="micro-strip">
+            <div class="micro-box">
+              <span><strong>184×69</strong> Search Size:</span>
+              <canvas id="micro-184" width="184" height="69" style="width:184px;height:69px;border:1px solid #2a475e;"></canvas>
+            </div>
+            <div class="micro-box">
+              <span><strong>120×45</strong> Micro Wishlist:</span>
+              <canvas id="micro-120" width="120" height="45" style="width:120px;height:45px;border:1px solid #2a475e;"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>3. All 6 Official 2026 Steamworks Capsule Crops (Exact Pixel Export)</h2>
+          <div id="capsules-grid" class="capsules-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pro-audit" class="offer-banner" aria-label="24-Hour Pro Steam Capsule Polish and CTR Audit">
+      <div>
+        <span class="offer-eyebrow">24-HOUR LAUNCH POLISH SERVICE</span>
+        <h2>Your Capsule Failed the 184×69 Readability Test?</h2>
+        <p style="margin:0; color:#d6e4f0;">Auto-cropping only fixes dimensions—it cannot fix muddy contrast, tiny logos, or weak store page positioning. Send your raw key art and Steam store link, and get launch-ready assets in 24 hours:</p>
+        <ul class="offer-list">
+          <li><strong>All 7 custom-composed 2026 Steamworks capsules</strong> (individually reframed &amp; contrast-boosted so your logo pops at 184×69).</li>
+          <li><strong>10-Point Steam Store Page CTR Teardown</strong> covering tags, short description, first 4 screenshots, and trailer opening 5 seconds.</li>
+          <li><strong>1 free revision</strong> within 48 hours. Delivered via direct download link.</li>
+        </ul>
+      </div>
+      <div class="offer-box">
+        <div class="price-big">$19 <span class="price-strike">$29</span></div>
+        <div class="offer-sub">Early-bird rate for the first 5 indie games · 24h delivery</div>
+        <a id="btn-order-audit" class="btn btn-primary" href="mailto:3141752050@qq.com?subject=Steam%20Capsule%20Polish%20%2B%2010-Point%20CTR%20Audit%20(%2419)" style="width:100%;">Book 24h Capsule Polish ($19)</a>
+        <p style="font-size:0.76rem; color:#9bb1c5; margin:10px 0 0;">Direct reply within 4 hours · Pay only after we confirm your raw art works.</p>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <h2>Official 2026 Steamworks Capsule Sizes Reference</h2>
+      <p>Steam migrated store assets to 2x high-DPI uploads. Uploading outdated low-resolution dimensions triggers Steamworks warnings or blurry downscaling on modern displays. Below are the exact 2026 pixel sizes generated by this tool:</p>
+      <table class="spec-table">
+        <thead>
+          <tr>
+            <th>Capsule Asset</th>
+            <th>2026 Dimensions</th>
+            <th>Aspect Ratio</th>
+            <th>Where Players See It</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Header Capsule</td><td>920 × 430 px</td><td>2.14 : 1</td><td>Top of Steam store page, recommendations, Big Picture</td></tr>
+          <tr><td>Small Capsule</td><td>462 × 174 px</td><td>2.66 : 1</td><td>Search results, top sellers, wishlists (auto-scaled to 184×69 &amp; 120×45)</td></tr>
+          <tr><td>Main Capsule</td><td>1232 × 706 px</td><td>1.74 : 1</td><td>Front-page featured carousel and major Steam events</td></tr>
+          <tr><td>Vertical Capsule</td><td>748 × 896 px</td><td>0.83 : 1</td><td>Seasonal sale hubs and portrait browse grids</td></tr>
+          <tr><td>Library Capsule</td><td>600 × 900 px</td><td>2 : 3</td><td>Vertical cover inside user Steam Libraries</td></tr>
+          <tr><td>Library Hero</td><td>3840 × 1240 px</td><td>3.10 : 1</td><td>Full-width banner behind your transparent Library Logo</td></tr>
+        </tbody>
+      </table>
+      <p>Need safe-zone rules and design dos &amp; don'ts? Read our full <a href="steam-capsule-sizes-2026.html">Steam Capsule Sizes 2026 Cheat Sheet</a>, or forecast your launch payout with our <a href="steam-revenue-calculator.html">Steam Wishlist to Net Revenue Calculator</a>.</p>
+    </section>
+
+    <section class="content-section">
+      <h2>How to Use the Steam Capsule Previewer in 3 Steps</h2>
+      <div class="cards-3">
+        <div class="info-card">
+          <h3>Step 1: Drop Your Key Art Locally</h3>
+          <p>Drag in a high-resolution PNG or JPG (ideally 1920×1080 or wider). Every pixel is processed in your browser's Canvas API—your unreleased indie game artwork never touches a remote server.</p>
+        </div>
+        <div class="info-card">
+          <h3>Step 2: Stress-Test at 184×69</h3>
+          <p>Check the live Steam Search Feed above. If your game logo vanishes into the dark <code>#1b2838</code> background or blends with neighboring games, upload a separate transparent PNG logo and increase Logo Width until readable at arm's length.</p>
+        </div>
+        <div class="info-card">
+          <h3>Step 3: Export Exact 2026 PNGs or ZIP</h3>
+          <p>Adjust Focal Point X/Y and Zoom to protect your hero silhouette, then download individual PNGs or click <strong>Download All 6 Capsules (.ZIP)</strong> to upload straight into Steamworks.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <h2>Frequently Asked Questions</h2>
+      <h3>Are my unreleased game assets uploaded to any server?</h3>
+      <p>No. All cropping, contrast checks, PNG rendering, and ZIP packaging run 100% client-side inside your web browser. You can even disconnect from the internet after loading the page and export all 6 capsules.</p>
+
+      <h3>Why does Steam reject or downscale my Small Capsule?</h3>
+      <p>Steam now expects 2x high-DPI Small Capsules at <strong>462 × 174 px</strong>, then automatically downscales them to 184 × 69 px in search lists and 120 × 45 px in compact widgets. Thin fonts and low-contrast backgrounds become unreadable at those sizes, killing your store click-through rate.</p>
+
+      <h3>Should my capsule include marketing badges or review quotes?</h3>
+      <p>No. Valve's Steamworks graphical asset rules prohibit review scores, award badges, discount text, or marketing copy on base capsule artwork. Keep capsules focused strictly on clear key art and your legible game logo.</p>
+
+      <h3>How many wishlists do I need before launch?</h3>
+      <p>Wishlist conversion varies by genre and price, and net bank payout after regional pricing, VAT, refunds, and Valve's 30% cut is usually 40%–45% of simple sticker-price math. Run your numbers in our <a href="steam-revenue-calculator.html">Steam Wishlist to Net Revenue Calculator 2026</a>.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 Steam Capsule Previewer · Independent utility for indie game developers. Not affiliated with Valve Corporation or Steam.</div>
+      <div class="footer-links">
+        <a href="./">Capsule Previewer</a>
+        <a href="steam-revenue-calculator.html">Revenue Calculator</a>
+        <a href="steam-capsule-sizes-2026.html">2026 Sizes Guide</a>
+        <a href="about.html">About &amp; Contact</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
